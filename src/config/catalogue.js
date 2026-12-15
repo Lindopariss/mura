@@ -1,6 +1,6 @@
 /**
- * Catalogue figures Lindokuhle can edit in this file.
- * Prices are proposed and still await her approval.
+ * Catalogue figures. Edit prices here if they change.
+ * These retail prices were confirmed on 15 December 2026.
  * Medium and year stay empty until they are confirmed.
  * Do not fill them with a guess.
  */

@@ -22,7 +22,7 @@ npm start
 
 ## Edit the catalogue
 
-Prices, size, frames, and the Shopify variant identifiers for Intombi I live in `src/config/catalogue.js`. Medium and year are blank until they are confirmed. The page prints “To be confirmed” for a blank field. Do not invent either value.
+Prices, size, frames, and the Shopify variant identifiers for Intombi I live in `src/config/catalogue.js`. The retail prices were confirmed on 15 December 2026. Medium and year are blank until they are confirmed. The page prints “To be confirmed” for a blank field. Do not invent either value.
 
 Acquire links use `src/config/store.js`, which points at `1kb6jx-z2.myshopify.com`. The product handle is `intombi-i`. The product may answer with a missing page until it is published.
 

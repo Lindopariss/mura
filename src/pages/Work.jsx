@@ -100,7 +100,7 @@ export default function Work() {
             </label>
           ))}
         </fieldset>
-        <p className="price-note">Proposed prices, pending approval. Euros are listed first, then rand.</p>
+        <p className="price-note">Euros are listed first, then rand.</p>
         <div className="actions">
           <a className="button" href={acquireUrl(work.handle, frame.variantId)} rel="noreferrer">
             Acquire
