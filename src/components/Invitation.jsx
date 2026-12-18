@@ -65,7 +65,7 @@ export default function Invitation({ embedded = false }) {
             required
             onChange={(event) => setEmail(event.target.value)}
           />
-          <button type="submit" disabled={pending}>
+          <button className="button" type="submit" disabled={pending}>
             {pending ? "Sending" : "Request an invitation"}
           </button>
         </div>

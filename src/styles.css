@@ -45,7 +45,7 @@ body::before {
   pointer-events: none;
   position: fixed;
   inset: 0;
-  z-index: 30;
+  z-index: 0;
   opacity: 0.22;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
@@ -119,6 +119,13 @@ p {
 .invitation {
   width: min(var(--measure), calc(100% - 2.5rem));
   margin-inline: auto;
+}
+
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
 }
 
 .site-header {
@@ -425,6 +432,7 @@ p {
 .hero-plate figcaption {
   margin-top: 0.75rem;
   max-width: 28rem;
+  color: #1e242b;
 }
 
 .countdown {
@@ -552,12 +560,14 @@ p {
   color: var(--pewter);
 }
 
-.invitation.is-embedded .button {
+.invitation button.button,
+.invitation button.button:hover,
+.invitation button.button:focus-visible {
   flex-shrink: 0;
   white-space: nowrap;
-  background: var(--bone-chalk);
-  color: var(--obsidian);
-  border-color: var(--bone-chalk);
+  background: #f6f5f2;
+  color: #0d0f11;
+  border-color: #f6f5f2;
 }
 
 .invitation input:focus,
