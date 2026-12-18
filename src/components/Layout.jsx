@@ -44,7 +44,7 @@ export default function Layout() {
           <a href={`mailto:${house.email}`}>{house.email}</a>
         </div>
         <p className="film-credit">
-          Opening film clips: Gpkp, Omaranabulsi, Matti Blume (Wikimedia Commons, CC BY-SA).
+          Gallery footage: Venkatappa Art Gallery, Bengaluru (2026) 02 and 03 by Gpkp, Wikimedia Commons, CC BY-SA 4.0.
         </p>
       </footer>
     </>

@@ -161,27 +161,15 @@ export function NoireLanding() {
         <div className="noir-veil" aria-hidden="true" />
         <div className="noir-hero-frame">
           <header className="noir-bar">
-            <Link to={to("/")}>MURA</Link>
-            <nav>
-              <a href="#story">Story</a>
+            <nav aria-label="Primary">
+              <a href="#story">The House</a>
               <a href="#collection">Collection</a>
-              <a href="#pillars">Pillars</a>
               <a href="#exhibitions">Exhibitions</a>
               <Link to={to("/contact")}>Enquire</Link>
             </nav>
-            <a className="noir-acquire" href={acquireUrl(intombi.handle, frame.variantId)} rel="noreferrer">
-              Acquire
-            </a>
           </header>
-          <div className="noir-stage">
-            <p className="noir-word">MURA</p>
-            <p className="kicker">Contemporary art house · Johannesburg</p>
-            <h1>
-              Where South African <em>street art</em> endures.
-            </h1>
-          </div>
+          <HeroMark />
           <div className="noir-filter">
-            <p>26°06&apos; S · 28°03&apos; E · Sandton, Johannesburg · Est. 2026</p>
             <a href="#collection">View the collection →</a>
             <HeroToggle />
           </div>
@@ -277,6 +265,22 @@ function FilmScope({ children }) {
       {children}
     </FilmContext.Provider>
   );
+}
+
+function HeroMark() {
+  const { reduced } = useContext(FilmContext);
+  const [held, setHeld] = useState(true);
+
+  useEffect(() => {
+    if (reduced) {
+      setHeld(true);
+      return undefined;
+    }
+    const id = window.setTimeout(() => setHeld(false), 2800);
+    return () => window.clearTimeout(id);
+  }, [reduced]);
+
+  return <h1 className={held ? "noir-word" : "noir-word is-released"}>MURA</h1>;
 }
 
 function HeroFilm() {
