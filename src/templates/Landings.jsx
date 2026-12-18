@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Artwork from "../components/Artwork.jsx";
 import Countdown from "../components/Countdown.jsx";
@@ -169,6 +169,8 @@ export function NoireLanding() {
         </a>
       </header>
       <section className="noir-hero">
+        <HeroShowreel />
+        <div className="noir-veil" aria-hidden="true" />
         <p className="noir-word">MURA</p>
         <div className="noir-left">
           <p className="kicker">Contemporary art house · Johannesburg</p>
@@ -244,6 +246,58 @@ export function NoireLanding() {
       </section>
       <Invitation />
     </div>
+  );
+}
+
+function HeroShowreel() {
+  const videoRef = useRef(null);
+  const [reduced, setReduced] = useState(false);
+  const [playing, setPlaying] = useState(true);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => {
+      setReduced(query.matches);
+      setPlaying(!query.matches);
+    };
+    apply();
+    query.addEventListener("change", apply);
+    return () => query.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (playing && !reduced) {
+      video.play().catch(() => setPlaying(false));
+    } else {
+      video.pause();
+    }
+  }, [playing, reduced]);
+
+  return (
+    <>
+      <video
+        ref={videoRef}
+        className="noir-video"
+        autoPlay={!reduced}
+        loop
+        muted
+        playsInline
+        preload="auto"
+        poster="/media/mura-noire-poster.jpg"
+      >
+        <source src="/media/mura-noire-showreel.mp4" type="video/mp4" />
+      </video>
+      <button
+        type="button"
+        className="noir-play"
+        aria-pressed={playing && !reduced}
+        onClick={() => setPlaying((value) => !value)}
+      >
+        {playing && !reduced ? "Pause" : "Play"}
+      </button>
+    </>
   );
 }
 

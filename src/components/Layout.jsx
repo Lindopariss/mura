@@ -1,39 +1,28 @@
 import { useEffect } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import DirectionSwitcher from "./DirectionSwitcher.jsx";
-import { house, LAUNCH_LABEL, LAUNCH_STAMP } from "../config/house.js";
-import { useTemplate } from "../useTemplate.js";
+import { house, LAUNCH_LABEL } from "../config/house.js";
 
 export default function Layout() {
-  const { template, to } = useTemplate();
   const isHome = useLocation().pathname === "/";
 
   useEffect(() => {
-    document.documentElement.dataset.template = template;
-  }, [template]);
+    document.documentElement.dataset.template = "2";
+  }, []);
 
   return (
     <>
       <a className="skip" href="#content">
         Skip to content
       </a>
-      {!isHome && template === "3" ? (
-        <nav className="corner-nav" aria-label="Primary">
-          <Link to={to("/")}>MURA</Link>
-          <span>Sandton</span>
-          <span>{LAUNCH_STAMP}</span>
-          <a href="#invitation">Invitation</a>
-        </nav>
-      ) : null}
-      {!isHome && template !== "3" ? (
+      {!isHome ? (
         <header className="site-header">
-          <Link className="wordmark" to={to("/")}>
+          <Link className="wordmark" to="/">
             MURA
           </Link>
           <nav aria-label="Primary">
-            <Link to={to("/collection")}>View the collection</Link>
-            <Link to={to("/contact")}>Enquire</Link>
-            <a href="#invitation">Request an invitation</a>
+            <Link to="/collection">View the collection</Link>
+            <Link to="/contact">Enquire</Link>
+            <a href="/#invitation">Request an invitation</a>
           </nav>
         </header>
       ) : null}
@@ -55,7 +44,6 @@ export default function Layout() {
           <a href={`mailto:${house.email}`}>{house.email}</a>
         </div>
       </footer>
-      <DirectionSwitcher />
     </>
   );
 }

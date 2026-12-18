@@ -1,15 +1,11 @@
 import { useEffect } from "react";
-import { AteliersLanding, CatalogueLanding, NoireLanding } from "../templates/Landings.jsx";
-import { useTemplate } from "../useTemplate.js";
+import { NoireLanding } from "../templates/Landings.jsx";
 
 export default function Home() {
-  const { template } = useTemplate();
-
   useEffect(() => {
     document.title = "MURA — Opens 25 December 2026";
+    document.documentElement.dataset.template = "2";
   }, []);
 
-  if (template === "2") return <NoireLanding />;
-  if (template === "3") return <AteliersLanding />;
-  return <CatalogueLanding />;
+  return <NoireLanding />;
 }

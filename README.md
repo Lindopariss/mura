@@ -36,6 +36,6 @@ The invitation form posts to `/api/newsletter`. Each accepted address is stored 
 
 Intombi I is shown at 70 × 100 cm on a wall of 400 × 260 cm, with a 200 cm door and a 160 cm console for scale. Open it from the work page.
 
-## Directions
+## Direction
 
-The landing page has three directions: `?template=1` Obsidian, `?template=2` Swiss Kunsthalle, `?template=3` Monolith.
+The public site is the Noiré landing. The opening showreel is `public/media/mura-noire-showreel.mp4`.
