@@ -19,7 +19,7 @@ function pad(value) {
   return String(value).padStart(2, "0");
 }
 
-export default function Countdown() {
+export function useLaunchClock() {
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -27,7 +27,21 @@ export default function Countdown() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const clock = parts(now);
+  return parts(now);
+}
+
+export function CompactLaunch() {
+  const clock = useLaunchClock();
+  const spoken = `${pad(clock.days)} days, ${pad(clock.hours)} hours, ${pad(clock.minutes)} minutes, ${pad(clock.seconds)} seconds`;
+  return (
+    <p className="hero-invite-ticker" aria-label={spoken}>
+      {pad(clock.days)}D · {pad(clock.hours)}H · {pad(clock.minutes)}M · {pad(clock.seconds)}S
+    </p>
+  );
+}
+
+export default function Countdown() {
+  const clock = useLaunchClock();
 
   return (
     <section className="countdown" aria-label={`Opens ${LAUNCH_LABEL}`}>

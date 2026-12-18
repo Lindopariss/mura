@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Artwork from "../components/Artwork.jsx";
-import Countdown from "../components/Countdown.jsx";
+import Countdown, { useLaunchClock } from "../components/Countdown.jsx";
 import Invitation from "../components/Invitation.jsx";
 import RoomView from "../components/RoomView.jsx";
 import { dimensionLabel, formatPrice, works } from "../config/catalogue.js";
-import { house } from "../config/house.js";
+import { DISPATCH, house } from "../config/house.js";
 import { filters, mission, pillars } from "../config/story.js";
 import { acquireUrl } from "../config/store.js";
 import { useTemplate } from "../useTemplate.js";
@@ -195,6 +195,7 @@ export function NoireLanding() {
               {intombi.medium}. {dimensionLabel(intombi)}. {intombi.year}.
             </p>
             <p>{intombi.certificate}.</p>
+            <p>{DISPATCH}</p>
             <FrameChoice frameId={frameId} setFrameId={setFrameId} name="noir-frame" />
             <div className="actions">
               <a className="button" href={acquireUrl(intombi.handle, frame.variantId)} rel="noreferrer">
@@ -267,27 +268,62 @@ function FilmScope({ children }) {
   );
 }
 
+function HeroCountdown() {
+  const clock = useLaunchClock();
+  const units = [
+    ["Days", clock.days],
+    ["Hrs", clock.hours],
+    ["Min", clock.minutes],
+    ["Sec", clock.seconds],
+  ];
+
+  return (
+    <div className="hero-count-plate" aria-label="Inaugural release, 25 December 2026">
+      <p className="hero-count-kicker">Inaugural release · 25 December 2026</p>
+      <ol className="hero-count-grid">
+        {units.map(([label, value]) => (
+          <li key={label}>
+            <span>{String(value).padStart(2, "0")}</span>
+            <small>{label}</small>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 function HeroCentre() {
   const { reduced } = useContext(FilmContext);
   const [mark, setMark] = useState(true);
+  const [count, setCount] = useState(false);
   const [list, setList] = useState(false);
 
   useEffect(() => {
     if (reduced) return undefined;
-    const hide = window.setTimeout(() => setMark(false), 3000);
-    const show = window.setTimeout(() => setList(true), 3400);
+    const release = window.setTimeout(() => setMark(false), 2800);
+    const showCount = window.setTimeout(() => setCount(true), 3300);
+    const hideCount = window.setTimeout(() => setCount(false), 6500);
+    const showList = window.setTimeout(() => setList(true), 7000);
     return () => {
-      window.clearTimeout(hide);
-      window.clearTimeout(show);
+      window.clearTimeout(release);
+      window.clearTimeout(showCount);
+      window.clearTimeout(hideCount);
+      window.clearTimeout(showList);
     };
   }, [reduced]);
 
   const wordClass = reduced || mark ? "noir-word" : "noir-word is-released";
+  const countClass = reduced || count ? "hero-count is-visible" : "hero-count";
   const listClass = reduced || list ? "hero-invite is-visible" : "hero-invite";
 
   return (
     <div className={reduced ? "noir-centre is-still" : "noir-centre"}>
-      <h1 className={wordClass}>MURA</h1>
+      <h1 className={wordClass} aria-hidden={reduced || mark ? undefined : true}>
+        MURA
+      </h1>
+      <div className={countClass} inert={reduced || count ? undefined : true}>
+        <HeroCountdown />
+      </div>
       <div className={listClass} inert={reduced || list ? undefined : true}>
         <Invitation variant="film" />
       </div>
@@ -412,7 +448,7 @@ export function AteliersLanding() {
         <h2>Artist authorship and provenance</h2>
         <p>
           Artists retain authorship of their work. Each acquired print is accompanied by a printed archival
-          certificate card. {house.address.join(", ")}.{" "}
+          certificate card. {DISPATCH} {house.address.join(", ")}.{" "}
           <a href={`mailto:${house.email}`}>{house.email}</a>.
         </p>
       </section>

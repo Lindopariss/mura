@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import Artwork from "../components/Artwork.jsx";
 import RoomView from "../components/RoomView.jsx";
 import { dimensionLabel, formatPrice, getWork } from "../config/catalogue.js";
-import { house } from "../config/house.js";
+import { DISPATCH, house } from "../config/house.js";
 import { acquireUrl } from "../config/store.js";
 import { useTemplate } from "../useTemplate.js";
 
@@ -54,6 +54,7 @@ export default function Work() {
         {work.certificate ? (
           <p className="spec-line">{work.certificate}.</p>
         ) : null}
+        {work.frames.length ? <p>{DISPATCH}</p> : null}
         {work.frames.length ? (
           <>
             <fieldset className="frames">

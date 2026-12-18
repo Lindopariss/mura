@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CompactLaunch } from "./Countdown.jsx";
 import { house } from "../config/house.js";
 
 const messages = {
@@ -55,7 +56,10 @@ export default function Invitation({ embedded = false, variant = "page" }) {
   if (film) {
     return (
       <form className="hero-invite-card" onSubmit={onSubmit} noValidate>
-        <p className="hero-invite-label">Private invitation list</p>
+        <div className="hero-invite-head">
+          <p className="hero-invite-label">Private invitation list</p>
+          <CompactLaunch />
+        </div>
         <div className="hero-invite-row">
           <label className="sr-only" htmlFor="hero-invite-email">
             Email address
