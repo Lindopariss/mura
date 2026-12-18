@@ -5,7 +5,7 @@ import Invitation from "../components/Invitation.jsx";
 import RoomView from "../components/RoomView.jsx";
 import WorkPlate from "../components/WorkPlate.jsx";
 import { formatPrice, mediumLabel, works, yearLabel } from "../config/catalogue.js";
-import { house } from "../config/house.js";
+import { house, LAUNCH_LABEL } from "../config/house.js";
 import { acquireUrl } from "../config/store.js";
 
 export default function Home() {
@@ -16,7 +16,7 @@ export default function Home() {
   const roomOpen = params.get("view") === "room";
 
   useEffect(() => {
-    document.title = "MURA — Intombi I";
+    document.title = "MURA — Opens 25 December 2026";
   }, []);
 
   function openRoom() {
@@ -35,8 +35,15 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">Origin piece</p>
-          <h1>{work.title}</h1>
+          <p className="eyebrow">Opens {LAUNCH_LABEL}</p>
+          <h1>MURA</h1>
+          <p className="lede">
+            The collection opens on 25 December 2026. MURA offers framed, made-to-order prints. Intombi I is the
+            work on view.
+          </p>
+          <Invitation embedded />
+          <p className="eyebrow">Work on view</p>
+          <h2 className="work-title">{work.title}</h2>
           <p className="lede">{work.statement}</p>
           <dl className="facts">
             <div>
@@ -107,11 +114,10 @@ export default function Home() {
         <p className="eyebrow">The house</p>
         <p>
           MURA prepares South African street art as framed, made-to-order prints. Each print is produced to order
-          and accompanied by a printed certificate card. Intombi I is the work currently offered, at{" "}
-          {work.widthCm} × {work.heightCm} cm, in an aluminium frame or a wood frame.
+          and accompanied by a printed certificate card. The collection opens on 25 December 2026. Intombi I is
+          offered at {work.widthCm} × {work.heightCm} cm, in an aluminium frame or a wood frame.
         </p>
       </section>
-      <Invitation />
       {roomOpen ? <RoomView work={work} frame={frame} onClose={closeRoom} /> : null}
     </>
   );

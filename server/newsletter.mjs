@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { saveInvitation } from "./db.mjs";
 
 const STOREFRONT_API_VERSION = "2025-01";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -35,75 +36,74 @@ function originAllowed(headers) {
   }
 }
 
+function normalizeEmail(email) {
+  const address = typeof email === "string" ? email.trim().toLowerCase() : "";
+  if (!EMAIL_PATTERN.test(address) || address.length > 254) return "";
+  return address;
+}
+
+async function forwardToShopify(address, env, fetchImpl) {
+  const token = storefrontToken(env);
+  if (!token) return;
+  const password = `${randomBytes(18).toString("base64url")}aA1`;
+  const domain = storeDomain(env);
+  await fetchImpl(`https://${domain}/api/${STOREFRONT_API_VERSION}/graphql.json`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      "X-Shopify-Storefront-Access-Token": token,
+    },
+    body: JSON.stringify({
+      query: MUTATION,
+      variables: {
+        input: {
+          email: address,
+          password,
+          acceptsMarketing: true,
+        },
+      },
+    }),
+  });
+}
+
 /**
- * Records an invitation address with the Storefront API.
- * Without SHOPIFY_STOREFRONT_ACCESS_TOKEN the call is refused and Shopify is not contacted.
- * The token is never returned or logged.
+ * Records an invitation address on the server.
+ * When SHOPIFY_STOREFRONT_ACCESS_TOKEN is set, the address is also sent to Shopify.
+ * The token is never returned or logged. A missing token does not close the list.
  */
-export async function recordInvitation({ email, env = process.env, fetchImpl = fetch, headers = {} }) {
+export async function recordInvitation({
+  email,
+  env = process.env,
+  fetchImpl = fetch,
+  headers = {},
+  save = saveInvitation,
+}) {
   if (!originAllowed(headers)) {
     return { status: 403, body: { ok: false, error: "rejected" } };
   }
 
-  const address = typeof email === "string" ? email.trim() : "";
-  if (!EMAIL_PATTERN.test(address) || address.length > 254) {
+  const address = normalizeEmail(email);
+  if (!address) {
     return { status: 400, body: { ok: false, error: "invalid" } };
   }
 
-  const token = storefrontToken(env);
-  if (!token) {
-    return { status: 503, body: { ok: false, error: "unconfigured" } };
-  }
-
-  const password = `${randomBytes(18).toString("base64url")}aA1`;
-  const domain = storeDomain(env);
-
-  let response;
+  let stored;
   try {
-    response = await fetchImpl(`https://${domain}/api/${STOREFRONT_API_VERSION}/graphql.json`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        "X-Shopify-Storefront-Access-Token": token,
-      },
-      body: JSON.stringify({
-        query: MUTATION,
-        variables: {
-          input: {
-            email: address,
-            password,
-            acceptsMarketing: true,
-          },
-        },
-      }),
-    });
+    stored = await save(address);
   } catch {
     return { status: 502, body: { ok: false, error: "unavailable" } };
   }
 
-  if (!response.ok) {
-    return { status: 502, body: { ok: false, error: "unavailable" } };
+  if (storefrontToken(env)) {
+    try {
+      await forwardToShopify(address, env, fetchImpl);
+    } catch {
+      // The address is already kept. A later Shopify failure does not undo it.
+    }
   }
 
-  let payload;
-  try {
-    payload = await response.json();
-  } catch {
-    return { status: 502, body: { ok: false, error: "unavailable" } };
-  }
-
-  const result = payload?.data?.customerCreate;
-  const userErrors = result?.customerUserErrors ?? [];
-  const taken = userErrors.some((error) => error.code === "TAKEN" || error.code === "CUSTOMER_DISABLED");
-  if (taken) {
-    return { status: 200, body: { ok: true, already: true } };
-  }
-  if (userErrors.length || payload?.errors || !result?.customer?.id) {
-    return { status: 502, body: { ok: false, error: "unavailable" } };
-  }
-
-  return { status: 200, body: { ok: true } };
+  return { status: 200, body: { ok: true, already: Boolean(stored?.already) } };
 }
 
 export async function readJsonBody(req, limit = 2048) {

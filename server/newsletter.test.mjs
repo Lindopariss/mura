@@ -29,21 +29,54 @@ test("opening moment is 25 December 2026 00:00 SAST", () => {
   assert.equal(new Date(LAUNCH_ISO).toISOString(), "2026-12-24T22:00:00.000Z");
 });
 
-test("invitation form declines when the Storefront token is absent", async () => {
+test("invitation list records an address when the Storefront token is absent", async () => {
+  const seen = [];
   let called = false;
   const result = await recordInvitation({
-    email: "collector@example.com",
+    email: "  Collector@Example.com ",
     env: { SHOPIFY_STORE_DOMAIN: "1kb6jx-z2.myshopify.com" },
     fetchImpl: async () => {
       called = true;
       throw new Error("should not be called");
     },
+    save: async (address) => {
+      seen.push(address);
+      return { already: false };
+    },
     headers: { host: "127.0.0.1:5173" },
   });
-  assert.equal(result.status, 503);
-  assert.equal(result.body.error, "unconfigured");
+  assert.equal(result.status, 200);
+  assert.equal(result.body.ok, true);
+  assert.equal(result.body.already, false);
+  assert.deepEqual(seen, ["collector@example.com"]);
   assert.equal(called, false);
-  assert.equal(JSON.stringify(result).includes("token"), false);
+
+  const again = await recordInvitation({
+    email: "collector@example.com",
+    env: {},
+    save: async () => ({ already: true }),
+    headers: { host: "127.0.0.1:5173" },
+  });
+  assert.equal(again.status, 200);
+  assert.equal(again.body.already, true);
+});
+
+test("a stored invitation is still kept when a later Shopify call fails", async () => {
+  let called = false;
+  const result = await recordInvitation({
+    email: "collector@example.com",
+    env: { SHOPIFY_STOREFRONT_ACCESS_TOKEN: "configured", SHOPIFY_STORE_DOMAIN: "1kb6jx-z2.myshopify.com" },
+    fetchImpl: async () => {
+      called = true;
+      throw new Error("shopify unavailable");
+    },
+    save: async () => ({ already: false }),
+    headers: { host: "127.0.0.1:5173" },
+  });
+  assert.equal(called, true);
+  assert.equal(result.status, 200);
+  assert.equal(result.body.ok, true);
+  assert.equal(JSON.stringify(result).includes("configured"), false);
 });
 
 test("a cross-site invitation is refused before any token is used", async () => {

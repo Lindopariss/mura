@@ -30,7 +30,7 @@ Correspondence details and the opening time live in `src/config/house.js`.
 
 ## Invitations
 
-The invitation form posts to `/api/newsletter`. The server reads `SHOPIFY_STOREFRONT_ACCESS_TOKEN` and `SHOPIFY_STORE_DOMAIN` from the environment. Copy `.env.example` to `.env` only on a machine that should hold the token. Leave the token unset until Lindokuhle creates a Storefront access token in Shopify (Headless channel, or a custom app that can create customers). Without the token the form declines and does not call Shopify.
+The invitation form posts to `/api/newsletter`. Each accepted address is stored on the server, one row per address, with the time it was received. The list is open without a Storefront token. When `SHOPIFY_STOREFRONT_ACCESS_TOKEN` is set, the same address is also sent to Shopify. Copy `.env.example` to `.env` only on a machine that should hold the token. Never commit a token. `.env` is gitignored.
 
 Never commit a token. `.env` is gitignored.
 

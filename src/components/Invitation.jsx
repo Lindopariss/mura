@@ -6,11 +6,13 @@ const messages = {
   unconfigured: `The list is not open yet. Please write to ${house.email}.`,
   unavailable: `The address could not be recorded. Please write to ${house.email}.`,
   rejected: `The address could not be recorded. Please write to ${house.email}.`,
-  recorded: "The address has been recorded.",
-  already: "The address is already recorded.",
+  recorded:
+    "Your invitation request has been recorded. We will write ahead of the opening on 25 December 2026.",
+  already:
+    "This address is already recorded. We will write ahead of the opening on 25 December 2026.",
 };
 
-export default function Invitation() {
+export default function Invitation({ embedded = false }) {
   const [email, setEmail] = useState("");
   const [notice, setNotice] = useState("");
   const [pending, setPending] = useState(false);
@@ -42,7 +44,7 @@ export default function Invitation() {
   }
 
   return (
-    <section className="invitation" id="invitation">
+    <section className={embedded ? "invitation is-embedded" : "invitation"} id="invitation">
       <div>
         <p className="eyebrow">Correspondence</p>
         <h2>Request an invitation</h2>
