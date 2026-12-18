@@ -168,7 +168,7 @@ export function NoireLanding() {
               <Link to={to("/contact")}>Enquire</Link>
             </nav>
           </header>
-          <HeroMark />
+          <HeroCentre />
           <div className="noir-filter">
             <a href="#collection">View the collection →</a>
             <HeroToggle />
@@ -267,20 +267,32 @@ function FilmScope({ children }) {
   );
 }
 
-function HeroMark() {
+function HeroCentre() {
   const { reduced } = useContext(FilmContext);
-  const [held, setHeld] = useState(true);
+  const [mark, setMark] = useState(true);
+  const [list, setList] = useState(false);
 
   useEffect(() => {
-    if (reduced) {
-      setHeld(true);
-      return undefined;
-    }
-    const id = window.setTimeout(() => setHeld(false), 2800);
-    return () => window.clearTimeout(id);
+    if (reduced) return undefined;
+    const hide = window.setTimeout(() => setMark(false), 3000);
+    const show = window.setTimeout(() => setList(true), 3400);
+    return () => {
+      window.clearTimeout(hide);
+      window.clearTimeout(show);
+    };
   }, [reduced]);
 
-  return <h1 className={held ? "noir-word" : "noir-word is-released"}>MURA</h1>;
+  const wordClass = reduced || mark ? "noir-word" : "noir-word is-released";
+  const listClass = reduced || list ? "hero-invite is-visible" : "hero-invite";
+
+  return (
+    <div className={reduced ? "noir-centre is-still" : "noir-centre"}>
+      <h1 className={wordClass}>MURA</h1>
+      <div className={listClass} inert={reduced || list ? undefined : true}>
+        <Invitation variant="film" />
+      </div>
+    </div>
+  );
 }
 
 function HeroFilm() {

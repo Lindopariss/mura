@@ -12,7 +12,8 @@ const messages = {
     "This address is already recorded. We will write ahead of the opening on 25 December 2026.",
 };
 
-export default function Invitation({ embedded = false }) {
+export default function Invitation({ embedded = false, variant = "page" }) {
+  const film = variant === "film";
   const [email, setEmail] = useState("");
   const [notice, setNotice] = useState("");
   const [pending, setPending] = useState(false);
@@ -29,7 +30,15 @@ export default function Invitation({ embedded = false }) {
       });
       const body = await response.json().catch(() => ({}));
       if (response.ok && body.ok) {
-        setNotice(body.already ? messages.already : messages.recorded);
+        setNotice(
+          film
+            ? body.already
+              ? "This address is already recorded for the inaugural private viewing."
+              : "Your address has been recorded for the inaugural private viewing."
+            : body.already
+              ? messages.already
+              : messages.recorded,
+        );
         setEmail("");
       } else if (response.status === 404 || response.status === 503 || body.error === "unconfigured") {
         setNotice(messages.unconfigured);
@@ -41,6 +50,38 @@ export default function Invitation({ embedded = false }) {
     } finally {
       setPending(false);
     }
+  }
+
+  if (film) {
+    return (
+      <form className="hero-invite-card" onSubmit={onSubmit} noValidate>
+        <p className="hero-invite-label">Private invitation list</p>
+        <div className="hero-invite-row">
+          <label className="sr-only" htmlFor="hero-invite-email">
+            Email address
+          </label>
+          <input
+            id="hero-invite-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            placeholder="Email address"
+            value={email}
+            required
+            onChange={(event) => setEmail(event.target.value)}
+          />
+          <button type="submit" disabled={pending}>
+            {pending ? "Sending" : "Request an invitation"}
+          </button>
+        </div>
+        {notice ? (
+          <p className="hero-invite-note" role="status">
+            {notice}
+          </p>
+        ) : null}
+      </form>
+    );
   }
 
   return (
