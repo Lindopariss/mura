@@ -1296,9 +1296,49 @@ html[data-template="2"] .swiss-catalogue .actions a.button-quiet:hover {
 .noir-hero {
   position: relative;
   min-height: 100vh;
+  height: 100vh;
   overflow: hidden;
   background: #090c10;
   color: #f7f8f9;
+}
+
+.noir-hero-frame {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  height: 100vh;
+}
+
+.noir-hero .noir-bar {
+  background: transparent;
+  color: #f7f8f9;
+  border-bottom-color: rgba(247, 248, 249, 0.28);
+}
+
+.noir-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  width: min(40rem, calc(100% - 3rem));
+  margin: 0;
+  padding: 0 1.6rem 0.5rem;
+}
+
+.noir-stage .noir-word {
+  margin: 0;
+}
+
+.noir-stage .kicker {
+  margin: 0;
+}
+
+.noir-stage h1 {
+  margin: 0;
+  max-width: 16ch;
 }
 
 .noir-video {
@@ -1320,10 +1360,6 @@ html[data-template="2"] .swiss-catalogue .actions a.button-quiet:hover {
 }
 
 .noir-play {
-  position: absolute;
-  z-index: 4;
-  top: 5.2rem;
-  right: 1.3rem;
   background: transparent;
   color: #f7f8f9;
   border: 1px solid #f7f8f9;
@@ -1341,19 +1377,14 @@ html[data-template="2"] .swiss-catalogue .actions a.button-quiet:hover {
 }
 
 .noir-word {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  top: 34%;
-  transform: translate(-50%, -50%);
+  position: static;
   margin: 0;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(7rem, 22vw, 16rem);
-  line-height: 0.8;
-  letter-spacing: 0.04em;
-  color: rgba(247, 248, 249, 0.92);
-  pointer-events: none;
+  font-size: clamp(4.6rem, 10vw, 7.6rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: #f7f8f9;
 }
 
 .noir-left {
@@ -1380,21 +1411,26 @@ html[data-template="2"] .swiss-catalogue .actions a.button-quiet:hover {
 }
 
 .noir-filter {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  left: 0;
-  right: 0;
-  bottom: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem 1.2rem;
   align-items: center;
+  gap: 0.8rem 1.2rem;
   padding: 0.8rem 1.2rem;
-  background: #090c10;
+  background: rgba(9, 12, 16, 0.88);
   border-top: 1px solid #4e657d;
   font-size: 0.68rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.film-credit {
+  grid-column: 1 / -1;
+  margin: 0.35rem 0 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  color: #8a949e;
 }
 
 .noir-filter a {
@@ -1406,7 +1442,7 @@ html[data-template="2"] .swiss-catalogue .actions a.button-quiet:hover {
 }
 
 .noir-essay,
-.noir section,
+.noir section:not(.noir-hero),
 .atl section {
   width: min(72rem, calc(100% - 2.8rem));
   margin: 0 auto;
@@ -1566,11 +1602,7 @@ html[data-template="3"] .actions .button-quiet {
   }
 
   .noir-word {
-    position: relative;
-    left: auto;
-    top: auto;
-    transform: none;
-    padding: 4rem 1rem 0;
+    font-size: clamp(3.4rem, 18vw, 5.5rem);
   }
 
   .pillars-row {

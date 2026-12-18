@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Artwork from "../components/Artwork.jsx";
 import Countdown from "../components/Countdown.jsx";
@@ -154,47 +154,41 @@ export function NoireLanding() {
   const frame = intombi.frames.find((item) => item.id === frameId);
 
   return (
+    <FilmScope>
     <div className="noir">
-      <header className="noir-bar">
-        <Link to={to("/")}>MURA</Link>
-        <nav>
-          <a href="#story">Story</a>
-          <a href="#collection">Collection</a>
-          <a href="#pillars">Pillars</a>
-          <a href="#exhibitions">Exhibitions</a>
-          <Link to={to("/contact")}>Enquire</Link>
-        </nav>
-        <a className="noir-acquire" href={acquireUrl(intombi.handle, frame.variantId)} rel="noreferrer">
-          Acquire
-        </a>
-      </header>
       <section className="noir-hero">
-        <HeroShowreel />
+        <HeroFilm />
         <div className="noir-veil" aria-hidden="true" />
-        <p className="noir-word">MURA</p>
-        <div className="noir-left">
-          <p className="kicker">Contemporary art house · Johannesburg</p>
-          <h1>
-            Where South African <em>street art</em> endures.
-          </h1>
-          <p>{mission[0]}</p>
-          <p>{mission[2]}</p>
-        </div>
-        <div className="noir-coords">
-          <p>26°06&apos; S · 28°03&apos; E</p>
-          <p>Sandton, Johannesburg</p>
-          <p>Est. 2026</p>
-        </div>
-        <div className="noir-filter">
-          <span>Discipline · Street art</span>
-          <span>Collection · Inaugural 2026</span>
-          <span>Origin · Johannesburg · Durban</span>
-          <span>Viewing · Private / Online</span>
-          <a href="#collection">View the collection →</a>
+        <div className="noir-hero-frame">
+          <header className="noir-bar">
+            <Link to={to("/")}>MURA</Link>
+            <nav>
+              <a href="#story">Story</a>
+              <a href="#collection">Collection</a>
+              <a href="#pillars">Pillars</a>
+              <a href="#exhibitions">Exhibitions</a>
+              <Link to={to("/contact")}>Enquire</Link>
+            </nav>
+            <a className="noir-acquire" href={acquireUrl(intombi.handle, frame.variantId)} rel="noreferrer">
+              Acquire
+            </a>
+          </header>
+          <div className="noir-stage">
+            <p className="noir-word">MURA</p>
+            <p className="kicker">Contemporary art house · Johannesburg</p>
+            <h1>
+              Where South African <em>street art</em> endures.
+            </h1>
+          </div>
+          <div className="noir-filter">
+            <p>26°06&apos; S · 28°03&apos; E · Sandton, Johannesburg · Est. 2026</p>
+            <a href="#collection">View the collection →</a>
+            <HeroToggle />
+          </div>
         </div>
       </section>
       <section className="noir-essay" id="story">
-        <h2>The vanishing wall and the permanent archive</h2>
+        <h2>The House</h2>
         {mission.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
@@ -246,10 +240,13 @@ export function NoireLanding() {
       </section>
       <Invitation />
     </div>
+    </FilmScope>
   );
 }
 
-function HeroShowreel() {
+const FilmContext = createContext(null);
+
+function FilmScope({ children }) {
   const videoRef = useRef(null);
   const [reduced, setReduced] = useState(false);
   const [playing, setPlaying] = useState(true);
@@ -276,28 +273,36 @@ function HeroShowreel() {
   }, [playing, reduced]);
 
   return (
-    <>
-      <video
-        ref={videoRef}
-        className="noir-video"
-        autoPlay={!reduced}
-        loop
-        muted
-        playsInline
-        preload="auto"
-        poster="/media/mura-noire-poster.jpg"
-      >
-        <source src="/media/mura-noire-showreel.mp4" type="video/mp4" />
-      </video>
-      <button
-        type="button"
-        className="noir-play"
-        aria-pressed={playing && !reduced}
-        onClick={() => setPlaying((value) => !value)}
-      >
-        {playing && !reduced ? "Pause" : "Play"}
-      </button>
-    </>
+    <FilmContext.Provider value={{ videoRef, reduced, playing, toggle: () => setPlaying((value) => !value) }}>
+      {children}
+    </FilmContext.Provider>
+  );
+}
+
+function HeroFilm() {
+  const { videoRef, reduced } = useContext(FilmContext);
+  return (
+    <video
+      ref={videoRef}
+      className="noir-video"
+      autoPlay={!reduced}
+      loop
+      muted
+      playsInline
+      preload="auto"
+      poster="/media/mura-real-poster.jpg"
+    >
+      <source src="/media/mura-real-showreel.mp4" type="video/mp4" />
+    </video>
+  );
+}
+
+function HeroToggle() {
+  const { playing, reduced, toggle } = useContext(FilmContext);
+  return (
+    <button type="button" className="noir-play" aria-pressed={playing && !reduced} onClick={toggle}>
+      {playing && !reduced ? "Pause" : "Play"}
+    </button>
   );
 }
 

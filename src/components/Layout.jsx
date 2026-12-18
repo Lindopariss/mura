@@ -43,6 +43,9 @@ export default function Layout() {
         <div className="footer-contact">
           <a href={`mailto:${house.email}`}>{house.email}</a>
         </div>
+        <p className="film-credit">
+          Opening film clips: Gpkp, Omaranabulsi, Matti Blume (Wikimedia Commons, CC BY-SA).
+        </p>
       </footer>
     </>
   );
