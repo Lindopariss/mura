@@ -836,17 +836,26 @@ html[data-template="2"] .site-footer a {
   color: #0d1014;
 }
 
-html[data-template="2"] .button-quiet,
-html[data-template="2"] .button-quiet:hover {
-  color: #0d1014;
+html[data-template="2"] .frames label.is-selected,
+html[data-template="2"] .frames label.is-selected span,
+html[data-template="2"] .frames label.is-selected strong {
+  background: #0d1014;
+  color: #f3f2ee;
   border-color: #0d1014;
-  background: transparent;
 }
 
-html[data-template="2"] .frames label.is-selected {
-  background: #eceef0;
-  border-color: #0d1014;
+html[data-template="2"] .swiss-catalogue .actions a.button:not(.button-quiet),
+html[data-template="2"] .swiss-catalogue .actions a.button:not(.button-quiet):hover {
+  background: #0d1014;
+  color: #f3f2ee;
+  border: 1px solid #0d1014;
+}
+
+html[data-template="2"] .swiss-catalogue .actions a.button-quiet,
+html[data-template="2"] .swiss-catalogue .actions a.button-quiet:hover {
+  background: transparent;
   color: #0d1014;
+  border: 1px solid #0d1014;
 }
 
 html[data-template="3"] body {
