@@ -1,17 +1,24 @@
 :root {
-  --bone: #f3f5f6;
-  --oyster: #dfe3e6;
-  --ash: #8d969d;
-  --slate: #4d6478;
-  --slate-deep: #3c5162;
-  --ink: #14171a;
-  --ink-soft: #2a3136;
-  --line: #c5ccd2;
+  --obsidian: #0d0f11;
+  --charcoal: #15181c;
+  --slate: #4e5e6e;
+  --slate-mist: #66788a;
+  --pewter: #8a8783;
+  --oyster-metal: #a8a49e;
+  --chalk: #eeede9;
+  --bone-chalk: #f6f5f2;
+  --bone: var(--obsidian);
+  --oyster: var(--charcoal);
+  --ash: var(--pewter);
+  --slate-deep: var(--slate-mist);
+  --ink: var(--bone-chalk);
+  --ink-soft: var(--oyster-metal);
+  --line: var(--slate);
   --aluminium: #c5ced4;
-  --wood: #3a434a;
+  --wood: #2c3338;
   --serif: "Cormorant Garamond", Palatino, "Palatino Linotype", "Times New Roman", serif;
   --sans: Outfit, "Avenir Next", "Segoe UI", sans-serif;
-  --measure: 68rem;
+  --measure: 72rem;
 }
 
 * {
@@ -24,13 +31,24 @@ html {
 
 body {
   margin: 0;
-  background: var(--bone);
-  color: var(--ink);
+  background: var(--obsidian);
+  color: var(--bone-chalk);
   font-family: var(--sans);
-  font-weight: 400;
+  font-weight: 300;
   font-size: 1rem;
   line-height: 1.55;
   text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
 }
 
 a {
@@ -94,9 +112,9 @@ p {
 
 .site-header,
 .site-footer,
-.hero,
+.opening-inner,
+.exhibition,
 .page,
-.house-note,
 .countdown,
 .invitation {
   width: min(var(--measure), calc(100% - 2.5rem));
@@ -153,12 +171,78 @@ p {
   font-size: 1.05rem;
 }
 
-.hero {
+.opening {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 4.5rem 0 4rem;
+  background:
+    radial-gradient(ellipse 62% 48% at 50% 42%, rgba(78, 94, 110, 0.38), transparent 62%),
+    radial-gradient(ellipse 36% 28% at 78% 18%, rgba(102, 120, 138, 0.28), transparent 70%),
+    radial-gradient(ellipse 80% 70% at 50% 100%, rgba(13, 15, 17, 0.2), #0d0f11 72%),
+    #0d0f11;
+  color: var(--bone-chalk);
+}
+
+.opening::before,
+.exhibition::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 78%, rgba(168, 164, 158, 0.08), transparent 36%),
+    radial-gradient(circle at 82% 30%, rgba(78, 94, 110, 0.16), transparent 42%);
+}
+
+.opening-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.opening h1 {
+  font-size: clamp(4.4rem, 12vw, 8.4rem);
+  letter-spacing: 0.08em;
+}
+
+.exhibition {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 0.78fr);
-  gap: 3rem;
-  align-items: start;
-  padding: 1.5rem 0 0.2rem;
+  grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 0.82fr);
+  gap: 3.5rem;
+  align-items: center;
+  width: min(var(--measure), calc(100% - 2.5rem));
+  padding: 4.5rem 0 5rem;
+  background: transparent;
+}
+
+.exhibition::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 8% 4% 10% 42%;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(246, 245, 242, 0.14), rgba(78, 94, 110, 0.08) 42%, transparent 70%);
+  pointer-events: none;
+}
+
+.exhibition-copy,
+.exhibition-plate {
+  position: relative;
+  z-index: 1;
+}
+
+.spotlight {
+  padding: 1.4rem;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(246, 245, 242, 0.16), transparent 68%);
+}
+
+.exhibition-plate .mat {
+  background: var(--chalk);
 }
 
 .facts {
@@ -324,25 +408,32 @@ p {
   background: var(--ink);
 }
 
-.hero-plate .plate {
-  max-height: min(58vh, 540px);
+.exhibition-plate .plate {
+  max-height: min(62vh, 620px);
   width: auto;
   margin-inline: auto;
 }
 
+.exhibition-plate figcaption,
 .hero-plate figcaption,
 .catalogue-meta span {
-  color: var(--slate-deep);
+  color: var(--oyster-metal);
   font-size: 0.82rem;
 }
 
+.exhibition-plate figcaption,
 .hero-plate figcaption {
   margin-top: 0.75rem;
   max-width: 28rem;
 }
 
 .countdown {
-  padding: 1.4rem 0 0.2rem;
+  padding: 1.6rem 0 0.2rem;
+}
+
+.opening .countdown {
+  width: auto;
+  margin: 0;
 }
 
 .countdown-grid {
@@ -358,7 +449,7 @@ p {
   display: flex;
   align-items: baseline;
   gap: 0.45rem;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--chalk);
   padding-top: 0.4rem;
 }
 
@@ -377,14 +468,31 @@ p {
 }
 
 .house-note {
-  padding: 2.5rem 0 0.5rem;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 5rem 0;
+  background: var(--bone-chalk);
+  color: var(--obsidian);
+}
+
+.house-note .eyebrow {
+  color: var(--slate);
 }
 
 .house-note p:last-child {
+  width: min(var(--measure), calc(100% - 2.5rem));
+  margin-inline: auto;
   max-width: 40rem;
   font-family: var(--serif);
   font-size: clamp(1.5rem, 2.4vw, 2rem);
   line-height: 1.25;
+  color: var(--obsidian);
+}
+
+.house-note .eyebrow {
+  width: min(var(--measure), calc(100% - 2.5rem));
+  margin-inline: auto;
 }
 
 .work-title {
@@ -434,9 +542,22 @@ p {
 .invitation input {
   flex: 1;
   min-width: 0;
-  background: transparent;
-  border: 1px solid var(--line);
-  padding: 0.7rem 0.8rem;
+  background: var(--charcoal);
+  border: 1px solid var(--slate-mist);
+  color: var(--bone-chalk);
+  padding: 0.75rem 0.85rem;
+}
+
+.invitation input::placeholder {
+  color: var(--pewter);
+}
+
+.invitation.is-embedded .button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  background: var(--bone-chalk);
+  color: var(--obsidian);
+  border-color: var(--bone-chalk);
 }
 
 .invitation input:focus,
@@ -450,7 +571,8 @@ p {
 
 .form-notice {
   margin-top: 0.7rem;
-  color: var(--slate-deep);
+  color: var(--chalk);
+  max-width: 36rem;
 }
 
 .page {
@@ -517,9 +639,13 @@ address {
   grid-template-columns: 1.2fr 1fr 1fr;
   gap: 1.5rem;
   padding: 1.6rem 0 2.4rem;
-  border-top: 1px solid var(--line);
-  color: var(--ink-soft);
+  border-top: 1px solid var(--slate);
+  color: var(--oyster-metal);
   font-size: 0.92rem;
+}
+
+.site-footer a {
+  color: var(--chalk);
 }
 
 .footer-contact {
@@ -542,9 +668,10 @@ address {
   width: min(68rem, 100%);
   max-height: calc(100vh - 2.4rem);
   overflow: auto;
-  background: var(--bone);
-  color: var(--ink);
+  background: var(--charcoal);
+  color: var(--bone-chalk);
   padding: 1.2rem 1.2rem 1.4rem;
+  border: 1px solid var(--slate);
 }
 
 .room-bar {
@@ -569,7 +696,7 @@ address {
   width: min(100%, 52rem);
   margin-inline: auto;
   aspect-ratio: 400 / 260;
-  background: var(--oyster);
+  background: var(--chalk);
 }
 
 .room-door {
@@ -579,7 +706,7 @@ address {
   width: 20%;
   height: 76.923%;
   border: 1px solid var(--slate);
-  background: color-mix(in srgb, var(--oyster) 70%, var(--bone));
+  background: color-mix(in srgb, var(--chalk) 82%, var(--slate-mist));
 }
 
 .room-art {
@@ -633,12 +760,16 @@ address {
 }
 
 @media (max-width: 860px) {
-  .hero,
+  .exhibition,
   .work,
   .invitation,
   .contact-grid,
   .site-footer {
     grid-template-columns: 1fr;
+  }
+
+  .exhibition::after {
+    inset: 38% 0 8%;
   }
 
   .site-header {
@@ -647,8 +778,9 @@ address {
     gap: 0.8rem;
   }
 
-  .hero {
-    padding-top: 1.5rem;
+  .exhibition,
+  .opening {
+    padding-top: 2.4rem;
     gap: 1.6rem;
   }
 

@@ -33,15 +33,19 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <div className="hero-copy">
-          <p className="eyebrow">Opens {LAUNCH_LABEL}</p>
+      <section className="opening">
+        <div className="opening-inner">
+          <p className="eyebrow">Opening {LAUNCH_LABEL}</p>
           <h1>MURA</h1>
           <p className="lede">
-            The collection opens on 25 December 2026. MURA offers framed, made-to-order prints. Intombi I is the
-            work on view.
+            The collection opens on 25 December 2026. Framed prints, made to order. Intombi I is the work on view.
           </p>
+          <Countdown />
           <Invitation embedded />
+        </div>
+      </section>
+      <section className="exhibition">
+        <div className="exhibition-copy">
           <p className="eyebrow">Work on view</p>
           <h2 className="work-title">{work.title}</h2>
           <p className="lede">{work.statement}</p>
@@ -99,9 +103,11 @@ export default function Home() {
             <Link to="/collection">View the collection</Link>
           </p>
         </div>
-        <figure className={`hero-plate frame frame-${frame.id}`}>
-          <div className="mat">
-            <WorkPlate title={work.title} />
+        <figure className={`exhibition-plate frame frame-${frame.id}`}>
+          <div className="spotlight">
+            <div className="mat">
+              <WorkPlate title={work.title} />
+            </div>
           </div>
           <figcaption>
             {work.title}. Study plate, {work.widthCm} × {work.heightCm} cm, {frame.label.toLowerCase()} frame. The
@@ -109,7 +115,6 @@ export default function Home() {
           </figcaption>
         </figure>
       </section>
-      <Countdown />
       <section className="house-note">
         <p className="eyebrow">The house</p>
         <p>
