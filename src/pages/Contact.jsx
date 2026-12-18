@@ -18,15 +18,12 @@ export default function Contact() {
       </header>
       <div className="contact-grid">
         <div>
-          <h2>Post and telephone</h2>
+          <h2>Office</h2>
           <address>
             {house.address.map((line) => (
               <span key={line}>{line}</span>
             ))}
           </address>
-          <p>
-            <a href={`tel:${house.phoneTel}`}>{house.phoneDisplay}</a>
-          </p>
         </div>
         <div>
           <h2>Email</h2>

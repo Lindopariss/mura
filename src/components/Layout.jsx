@@ -51,7 +51,6 @@ export default function Layout() {
         </address>
         <div className="footer-contact">
           <a href={`mailto:${house.email}`}>{house.email}</a>
-          <a href={`tel:${house.phoneTel}`}>{house.phoneDisplay}</a>
         </div>
       </footer>
       <DirectionSwitcher />
