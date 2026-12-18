@@ -1,11 +1,12 @@
 import { useEffect } from "react";
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import DirectionSwitcher from "./DirectionSwitcher.jsx";
 import { house, LAUNCH_LABEL, LAUNCH_STAMP } from "../config/house.js";
 import { useTemplate } from "../useTemplate.js";
 
 export default function Layout() {
   const { template, to } = useTemplate();
+  const isHome = useLocation().pathname === "/";
 
   useEffect(() => {
     document.documentElement.dataset.template = template;
@@ -16,14 +17,15 @@ export default function Layout() {
       <a className="skip" href="#content">
         Skip to content
       </a>
-      {template === "3" ? (
+      {!isHome && template === "3" ? (
         <nav className="corner-nav" aria-label="Primary">
           <Link to={to("/")}>MURA</Link>
           <span>Sandton</span>
           <span>{LAUNCH_STAMP}</span>
           <a href="#invitation">Invitation</a>
         </nav>
-      ) : (
+      ) : null}
+      {!isHome && template !== "3" ? (
         <header className="site-header">
           <Link className="wordmark" to={to("/")}>
             MURA
@@ -34,7 +36,7 @@ export default function Layout() {
             <a href="#invitation">Request an invitation</a>
           </nav>
         </header>
-      )}
+      ) : null}
       <main id="content">
         <Outlet />
       </main>

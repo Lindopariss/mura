@@ -21,8 +21,8 @@ export default function Collection() {
       <ul className="catalogue">
         {works.map((work) => (
           <li key={work.id}>
-            <Link to={to(`/works/${work.id}`)} className="catalogue-card">
-              <Artwork work={work} />
+            <Link to={to(work.image ? `/works/${work.id}` : "/collection")} className="catalogue-card">
+              {work.image ? <Artwork work={work} /> : null}
               <span className="catalogue-meta">
                 <span className="lot">Lot {work.lot}</span>
                 <strong>{work.title}</strong>

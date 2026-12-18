@@ -1,7 +1,7 @@
 export const TEMPLATES = [
-  { id: "1", mark: "I", name: "Obsidian" },
-  { id: "2", mark: "II", name: "Swiss Kunsthalle" },
-  { id: "3", mark: "III", name: "Monolith" },
+  { id: "1", mark: "I", name: "Catalogue" },
+  { id: "2", mark: "II", name: "Noiré" },
+  { id: "3", mark: "III", name: "Ateliers" },
 ];
 
 export function readTemplate(params) {

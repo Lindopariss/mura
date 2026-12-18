@@ -3,7 +3,7 @@ export default function Artwork({ work, className = "" }) {
     <img
       className={className}
       src={work.image}
-      alt={work.pending ? `${work.title}. ${work.pendingNote}` : `${work.title}, ${work.medium}`}
+      alt={work.pending ? `${work.title}. ${work.pendingNote}` : `${work.title}, ${work.medium}, ${work.year || ""}`.trim()}
     />
   );
 }

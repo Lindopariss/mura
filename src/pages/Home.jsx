@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { MonolithLanding, ObsidianLanding, SwissLanding } from "../templates/Landings.jsx";
+import { AteliersLanding, CatalogueLanding, NoireLanding } from "../templates/Landings.jsx";
 import { useTemplate } from "../useTemplate.js";
 
 export default function Home() {
@@ -9,7 +9,7 @@ export default function Home() {
     document.title = "MURA — Opens 25 December 2026";
   }, []);
 
-  if (template === "2") return <SwissLanding />;
-  if (template === "3") return <MonolithLanding />;
-  return <ObsidianLanding />;
+  if (template === "2") return <NoireLanding />;
+  if (template === "3") return <AteliersLanding />;
+  return <CatalogueLanding />;
 }
