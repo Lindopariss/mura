@@ -30,7 +30,7 @@ Correspondence details and the opening time live in `src/config/house.js`.
 
 ## Invitations
 
-The invitation form posts to `/api/newsletter`. Each accepted address is stored on the server, one row per address, with the time it was received. The list is open without a Storefront token. When `SHOPIFY_STOREFRONT_ACCESS_TOKEN` is set, the same address is also sent to Shopify. Copy `.env.example` to `.env` only on a machine that should hold the token. Never commit a token. `.env` is gitignored.
+The invitation form posts to `/api/newsletter`. Each accepted address is stored on the server, one row per address, with the time it was received. The list stays open when no token is set. When `SHOPIFY_STOREFRONT_ACCESS_TOKEN` is set, the same address is also sent to Shopify. Use the Public access token from the Headless storefront API page. The server sends it in `X-Shopify-Storefront-Access-Token`. Do not use the Private access token for this value. Copy `.env.example` to `.env` only on a machine that should hold the token. Never commit a token. `.env` is gitignored.
 
 Never commit a token. `.env` is gitignored.
 
