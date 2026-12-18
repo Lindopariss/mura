@@ -1,22 +1,40 @@
+import { useEffect } from "react";
 import { Link, Outlet } from "react-router-dom";
-import { house, LAUNCH_LABEL } from "../config/house.js";
+import DirectionSwitcher from "./DirectionSwitcher.jsx";
+import { house, LAUNCH_LABEL, LAUNCH_STAMP } from "../config/house.js";
+import { useTemplate } from "../useTemplate.js";
 
 export default function Layout() {
+  const { template, to } = useTemplate();
+
+  useEffect(() => {
+    document.documentElement.dataset.template = template;
+  }, [template]);
+
   return (
     <>
       <a className="skip" href="#content">
         Skip to content
       </a>
-      <header className="site-header">
-        <Link className="wordmark" to="/">
-          MURA
-        </Link>
-        <nav aria-label="Primary">
-          <Link to="/collection">View the collection</Link>
-          <Link to="/contact">Enquire</Link>
-          <a href="/#invitation">Request an invitation</a>
+      {template === "3" ? (
+        <nav className="corner-nav" aria-label="Primary">
+          <Link to={to("/")}>MURA</Link>
+          <span>Sandton</span>
+          <span>{LAUNCH_STAMP}</span>
+          <a href="#invitation">Invitation</a>
         </nav>
-      </header>
+      ) : (
+        <header className="site-header">
+          <Link className="wordmark" to={to("/")}>
+            MURA
+          </Link>
+          <nav aria-label="Primary">
+            <Link to={to("/collection")}>View the collection</Link>
+            <Link to={to("/contact")}>Enquire</Link>
+            <a href="#invitation">Request an invitation</a>
+          </nav>
+        </header>
+      )}
       <main id="content">
         <Outlet />
       </main>
@@ -36,6 +54,7 @@ export default function Layout() {
           <a href={`tel:${house.phoneTel}`}>{house.phoneDisplay}</a>
         </div>
       </footer>
+      <DirectionSwitcher />
     </>
   );
 }

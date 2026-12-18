@@ -1,9 +1,12 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import WorkPlate from "../components/WorkPlate.jsx";
-import { formatPrice, works } from "../config/catalogue.js";
+import Artwork from "../components/Artwork.jsx";
+import { dimensionLabel, formatPrice, works } from "../config/catalogue.js";
+import { useTemplate } from "../useTemplate.js";
 
 export default function Collection() {
+  const { to } = useTemplate();
+
   useEffect(() => {
     document.title = "Collection — MURA";
   }, []);
@@ -13,25 +16,26 @@ export default function Collection() {
       <header className="page-head">
         <p className="eyebrow">Collection</p>
         <h1>View the collection</h1>
-        <p className="lede">Intombi I is the work currently offered. Further works are not yet announced.</p>
+        <p className="lede">Two works are on view. Intombi I is offered. uGogo I remains a preview plate.</p>
       </header>
       <ul className="catalogue">
         {works.map((work) => (
           <li key={work.id}>
-            <Link to={`/works/${work.id}`} className="catalogue-card">
-              <span className={`frame frame-${work.frames[0].id}`}>
-                <span className="mat">
-                  <WorkPlate title={work.title} />
-                </span>
-              </span>
+            <Link to={to(`/works/${work.id}`)} className="catalogue-card">
+              <Artwork work={work} />
               <span className="catalogue-meta">
+                <span className="lot">Lot {work.lot}</span>
                 <strong>{work.title}</strong>
-                <span>
-                  {work.widthCm} × {work.heightCm} cm
-                </span>
-                <span>
-                  {work.frames.map((frame) => `${frame.label} ${formatPrice(frame)}`).join(" · ")}
-                </span>
+                {work.medium ? (
+                  <span>
+                    {work.medium}
+                    {dimensionLabel(work) ? `. ${dimensionLabel(work)}` : ""}
+                  </span>
+                ) : null}
+                {work.pending ? <span>{work.pendingNote}</span> : null}
+                {work.frames.length ? (
+                  <span>{work.frames.map((frame) => `${frame.label} ${formatPrice(frame)}`).join(" · ")}</span>
+                ) : null}
               </span>
             </Link>
           </li>

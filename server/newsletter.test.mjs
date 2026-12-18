@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { formatEur, formatPrice, formatZar, mediumLabel, yearLabel, works } from "../src/config/catalogue.js";
+import { dimensionLabel, formatEur, formatPrice, formatZar, works } from "../src/config/catalogue.js";
 import { acquireUrl, SHOPIFY_STORE_DOMAIN } from "../src/config/store.js";
 import { LAUNCH_ISO } from "../src/config/house.js";
 import { recordInvitation } from "./newsletter.mjs";
@@ -9,10 +9,10 @@ test("Intombi I prices and size stay in one catalogue record", () => {
   const work = works[0];
   assert.equal(work.widthCm, 70);
   assert.equal(work.heightCm, 100);
-  assert.equal(work.medium, "");
-  assert.equal(work.year, "");
-  assert.equal(mediumLabel(work), "To be confirmed");
-  assert.equal(yearLabel(work), "To be confirmed");
+  assert.equal(work.medium, "Oil on canvas");
+  assert.equal(dimensionLabel(work), "70 × 100 cm");
+  assert.equal(works[1].title, "uGogo I (eThekwini)");
+  assert.equal(works[1].pending, true);
   assert.equal(formatPrice(work.frames[0]), "€1,450 / R27,403");
   assert.equal(formatPrice(work.frames[1]), "€1,250 / R23,623");
   assert.equal(formatEur(1450), "€1,450");

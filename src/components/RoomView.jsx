@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import WorkPlate from "./WorkPlate.jsx";
+import Artwork from "./Artwork.jsx";
 
 export default function RoomView({ work, frame, onClose }) {
   const closeRef = useRef(null);
@@ -43,7 +43,7 @@ export default function RoomView({ work, frame, onClose }) {
             <div className="room-door" />
             <figure className={`room-art frame frame-${frame.id}`}>
               <div className="mat">
-                <WorkPlate title={work.title} />
+                <Artwork work={work} />
               </div>
             </figure>
             <div className="room-console" />
@@ -52,8 +52,7 @@ export default function RoomView({ work, frame, onClose }) {
         </div>
         <p className="room-note">
           The print measures {work.widthCm} × {work.heightCm} cm. It is shown on a wall 400 cm wide and 260 cm
-          high. The door is 200 cm high. The console is 160 cm wide. Frame: {frame.label}. The plate is a study;
-          the photograph of the work is not yet on file.
+          high. The door is 200 cm high. The console is 160 cm wide. Frame: {frame.label}.
         </p>
       </div>
     </div>
