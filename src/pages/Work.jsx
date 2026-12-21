@@ -15,7 +15,7 @@ export default function Work() {
   const [room, setRoom] = useState(false);
 
   useEffect(() => {
-    document.title = work ? `${work.title} — MURA` : "Work — MURA";
+    document.title = work ? `${work.title} — mura` : "Work — mura";
   }, [work]);
 
   if (!work) {

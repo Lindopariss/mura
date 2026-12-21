@@ -2,11 +2,11 @@ import { useEffect } from "react";
 import { house } from "../config/house.js";
 
 const enquiry =
-  "mailto:enquiries@mura.gallery?subject=MURA%20%E2%80%94%20Artist%20Representation%20Enquiry";
+  "mailto:enquiries@mura.gallery?subject=mura%20%E2%80%94%20Artist%20Representation%20Enquiry";
 
 export default function Representation() {
   useEffect(() => {
-    document.title = "Representation — MURA";
+    document.title = "Representation — mura";
   }, []);
 
   return (
@@ -17,7 +17,7 @@ export default function Representation() {
       </header>
       <dl className="customs-ledger">
         <div>
-          <dt>What MURA represents</dt>
+          <dt>What mura represents</dt>
           <dd>Original works and numbered limited archival editions.</dd>
         </div>
         <div>

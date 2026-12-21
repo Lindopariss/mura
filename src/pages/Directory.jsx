@@ -3,7 +3,7 @@ import Directory from "../components/Directory.jsx";
 
 export default function DirectoryPage() {
   useEffect(() => {
-    document.title = "Directory — MURA";
+    document.title = "Directory — mura";
   }, []);
 
   return (

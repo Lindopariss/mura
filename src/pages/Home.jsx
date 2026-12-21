@@ -3,7 +3,7 @@ import { NoireLanding } from "../templates/Landings.jsx";
 
 export default function Home() {
   useEffect(() => {
-    document.title = "MURA";
+    document.title = "mura";
     document.documentElement.dataset.template = "2";
   }, []);
 

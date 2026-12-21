@@ -17,12 +17,13 @@ export default function Layout() {
       {!isHome ? (
         <header className="site-header">
           <Link className="wordmark" to="/">
-            MURA
+            mura
           </Link>
           <nav aria-label="Primary">
             <Link to="/#story">The House</Link>
             <Link to="/#acquire">Acquire</Link>
             <Link to="/directory">Directory</Link>
+            <Link to="/objects">Objects</Link>
             <Link to="/representation">Representation</Link>
             <Link to="/imprint">Imprint</Link>
           </nav>
@@ -33,7 +34,7 @@ export default function Layout() {
       </main>
       <footer className="site-footer">
         <div>
-          <p className="wordmark">MURA</p>
+          <p className="wordmark">mura</p>
           <p>Contemporary art house</p>
         </div>
         <address>
@@ -46,6 +47,7 @@ export default function Layout() {
           <Link to="/#story">The House</Link>
           <Link to="/#acquire">Acquire</Link>
           <Link to="/directory">Directory</Link>
+          <Link to="/objects">Objects</Link>
           <Link to="/representation">Representation</Link>
           <Link to="/imprint">Imprint</Link>
         </div>

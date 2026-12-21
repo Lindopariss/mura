@@ -3,7 +3,7 @@ import { house } from "../config/house.js";
 
 export default function Imprint() {
   useEffect(() => {
-    document.title = "Imprint & Privacy — MURA";
+    document.title = "Imprint & Privacy — mura";
   }, []);
 
   return (
@@ -15,7 +15,7 @@ export default function Imprint() {
       <dl className="customs-ledger">
         <div>
           <dt>House</dt>
-          <dd>MURA</dd>
+          <dd>mura</dd>
         </div>
         <div>
           <dt>Address</dt>

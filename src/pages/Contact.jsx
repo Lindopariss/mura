@@ -3,7 +3,7 @@ import { DISPATCH, house } from "../config/house.js";
 
 export default function Contact() {
   useEffect(() => {
-    document.title = "Enquire — MURA";
+    document.title = "Enquire — mura";
   }, []);
 
   return (

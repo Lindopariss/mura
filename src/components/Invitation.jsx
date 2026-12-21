@@ -78,7 +78,7 @@ export default function Invitation({ embedded = false, variant = "page" }) {
           </button>
         </div>
         <p className="invite-consent">
-          By requesting an invitation, you agree to receive MURA private viewing and release correspondence
+          By requesting an invitation, you agree to receive mura private viewing and release correspondence
           (including via our Shopify collector registry once active). You may withdraw consent at any time.
         </p>
         {notice ? (
@@ -117,7 +117,7 @@ export default function Invitation({ embedded = false, variant = "page" }) {
           </button>
         </div>
         <p className="invite-consent">
-          By requesting an invitation, you agree to receive MURA private viewing and release correspondence
+          By requesting an invitation, you agree to receive mura private viewing and release correspondence
           (including via our Shopify collector registry once active). You may withdraw consent at any time.
         </p>
         {notice ? (

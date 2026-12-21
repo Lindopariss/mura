@@ -59,7 +59,7 @@ export function CatalogueLanding() {
   return (
     <div className="cat">
       <header className="cat-bar">
-        <Link to={to("/")}>MURA</Link>
+        <Link to={to("/")}>mura</Link>
         <a href="#works">Works · Archive</a>
         <a href="#house">Exhibitions</a>
         <Link to={to("/contact")}>About</Link>
@@ -162,6 +162,7 @@ export function NoireLanding() {
               <a href="#story">The House</a>
               <a href="#acquire">Acquire</a>
               <a href="#directory">Directory</a>
+              <Link to={to("/objects")}>Objects</Link>
               <Link to={to("/representation")}>Representation</Link>
               <Link to={to("/imprint")}>Imprint</Link>
             </nav>
@@ -178,9 +179,9 @@ export function NoireLanding() {
         <div className="house-spread">
           <h2>The House</h2>
           <div className="house-prose">
-            <p>MURA keeps South African street art, muralism, and emerging work for private collectors.</p>
+            <p>mura keeps South African street art, muralism, and emerging work for private collectors.</p>
             <p>Artists retain ownership. The house is rooted in Johannesburg.</p>
-            <p className="house-sign">MURA · Johannesburg</p>
+            <p className="house-sign">mura · Johannesburg</p>
           </div>
         </div>
       </section>
@@ -231,7 +232,7 @@ export function NoireLanding() {
             </div>
             <div>
               <dt>Import VAT and duties</dt>
-              <dd>Prices exclude destination VAT, taxes, and duties. MURA supplies the invoice, tariff class, and provenance papers.</dd>
+              <dd>Prices exclude destination VAT, taxes, and duties. mura supplies the invoice, tariff class, and provenance papers.</dd>
             </div>
             <div>
               <dt>Documentation</dt>
@@ -310,7 +311,7 @@ function HeroCentre() {
   return (
     <div className={reduced ? "noir-centre is-still" : "noir-centre"}>
       <h1 className={wordClass} aria-hidden={reduced || mark ? undefined : true}>
-        MURA
+        mura
       </h1>
       <div className={listClass} inert={reduced || list ? undefined : ""}>
         <Invitation variant="film" />
@@ -366,7 +367,7 @@ export function AteliersLanding() {
   return (
     <div className="atl">
       <header className="atl-bar">
-        <Link to={to("/")}>MURA</Link>
+        <Link to={to("/")}>mura</Link>
         <nav>
           <a href="#collection">Collection</a>
           <a href="#house">House</a>
@@ -376,7 +377,7 @@ export function AteliersLanding() {
       </header>
       <section className="atl-hero">
         <p className="atl-word" aria-hidden="true">
-          MURA
+          mura
         </p>
         <figure>
           <Artwork work={intombi} />

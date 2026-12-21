@@ -17,7 +17,7 @@ export const works = [
     categories: ["Originals", "Limited Editions"],
     pending: false,
     statement:
-      "The origin piece of MURA. Intombi I is offered as a framed fine-art print, made to order, in the format 70 × 100 cm. Each print is accompanied by a printed archival certificate of authenticity.",
+      "The origin piece of mura. Intombi I is offered as a framed fine-art print, made to order, in the format 70 × 100 cm. Each print is accompanied by a printed archival certificate of authenticity.",
     certificate: "Printed archival certificate of authenticity",
     frames: [
       {

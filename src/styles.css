@@ -1325,7 +1325,9 @@ html[data-template="2"] .swiss-catalogue .actions a.button-quiet:hover {
 }
 
 .noir-hero .noir-bar nav {
-  gap: 1.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem 1.2rem;
 }
 
 .noir-video {
@@ -2045,10 +2047,54 @@ html[data-template="2"] body {
   color: #0a0c0f;
 }
 
+.wordmark,
+.site-header .wordmark,
+.site-footer .wordmark,
+.noir-word,
+.house-sign {
+  text-transform: none;
+}
+
+.object-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.4rem 2.8rem;
+}
+
+.object-plate {
+  padding: 1.6rem 0 1.8rem;
+  border-top: 1px solid #d4d8dd;
+}
+
+.object-plate h2 {
+  margin: 0 0 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+}
+
+.object-plate p {
+  margin: 0 0 0.3rem;
+  color: #8a949e;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.object-plate .quiet-enquire {
+  margin-top: 1rem;
+}
+
+.object-note {
+  margin: 2.4rem 0 0;
+  max-width: 40rem;
+  color: #4e657d;
+  line-height: 1.55;
+}
+
 .house-sign {
   margin-top: 1.4rem;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
+  text-transform: none;
   font-size: 0.72rem;
   color: #4e657d;
 }
@@ -2421,6 +2467,7 @@ h2,
     padding-top: 3.4rem;
   }
 
+  .object-grid,
   .house-spread,
   .plate-spread,
   .quiet-plate,

@@ -1,7 +1,7 @@
 export const mission = [
-  "MURA is a curated contemporary art house and cultural platform. It preserves South African street art, muralism, and emerging contemporary practice, and transforms ephemeral public work into collectible editions, limited-edition archival prints, monographs, exhibitions, and curated design objects.",
+  "mura is a curated contemporary art house and cultural platform. It preserves South African street art, muralism, and emerging contemporary practice, and transforms ephemeral public work into collectible editions, limited-edition archival prints, monographs, exhibitions, and curated design objects.",
   "South Africa holds one of the world's richest street art traditions. Walls fade and vanish. Artists remain shut out of conventional gallery systems and of sustainable careers.",
-  "Working directly with street artists, muralists, and emerging contemporary practitioners, MURA pairs archival preservation with international patronage. Artists retain authorship of their work and participate in transparent, sustainable commercial returns.",
+  "Working directly with street artists, muralists, and emerging contemporary practitioners, mura pairs archival preservation with international patronage. Artists retain authorship of their work and participate in transparent, sustainable commercial returns.",
   "The aim is to stand as Africa's pre-eminent house for collectible contemporary street art, connecting South African visual culture with collectors worldwide.",
 ];
 
