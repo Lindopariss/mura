@@ -1,7 +1,7 @@
 /** Correspondence for MURA. Edit here. */
 export const house = {
   email: "enquiries@mura.gallery",
-  address: ["WeWork", "155 West Street", "Sandton"],
+  address: ["155 West Street", "Sandton"],
 };
 
 export const DISPATCH =
