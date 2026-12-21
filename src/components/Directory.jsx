@@ -17,6 +17,9 @@ export default function Directory() {
   return (
     <div className="directory">
       <h2>Directory</h2>
+      <p className="directory-note">
+        Artwork plates are published upon artist authorisation. Explore each artist’s current work via their official links below.
+      </p>
       <div className="directory-filters" role="tablist" aria-label="Directory filters">
         {directoryFilters.map((item) => (
           <button
