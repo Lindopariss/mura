@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { house, LAUNCH_LABEL } from "../config/house.js";
+import { house } from "../config/house.js";
 
 export default function Contact() {
   useEffect(() => {
@@ -13,7 +13,6 @@ export default function Contact() {
         <h1>Correspondence</h1>
         <p className="lede">
           Enquiries regarding Intombi I, and requests concerning the collection, are received at the address below.
-          The collection opens {LAUNCH_LABEL}.
         </p>
       </header>
       <div className="contact-grid">

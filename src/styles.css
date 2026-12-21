@@ -1501,11 +1501,18 @@ html[data-template="2"] .swiss-catalogue .actions a.button-quiet:hover {
 }
 
 .hero-invite-label {
-  margin: 0;
+  margin: 0 0 0.45rem;
   color: #f7f8f9;
   font-size: 0.62rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+}
+
+.hero-invite-copy {
+  margin: 0 0 0.85rem;
+  color: #d4d8dd;
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 
 .hero-invite-ticker {

@@ -2,7 +2,7 @@
 
 Gallery site for MURA, the house of Lindokuhle Mkhize. The site presents framed, made-to-order prints. Intombi I is the work currently offered.
 
-The collection opens on 25 December 2026 at 00:00 SAST. This preview is not the public site at mura.gallery.
+This preview is not the public site at mura.gallery.
 
 ## Run
 

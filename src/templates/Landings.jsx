@@ -1,7 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Artwork from "../components/Artwork.jsx";
-import Countdown, { useLaunchClock } from "../components/Countdown.jsx";
 import Invitation from "../components/Invitation.jsx";
 import RoomView from "../components/RoomView.jsx";
 import { dimensionLabel, formatPrice, works } from "../config/catalogue.js";
@@ -225,7 +224,6 @@ export function NoireLanding() {
       <section id="exhibitions">
         <h2>Exhibitions</h2>
         <p>Private viewings at {house.address.join(", ")}. International presentations will be announced.</p>
-        <Countdown />
       </section>
       <Invitation />
     </div>
@@ -268,52 +266,22 @@ function FilmScope({ children }) {
   );
 }
 
-function HeroCountdown() {
-  const clock = useLaunchClock();
-  const units = [
-    ["Days", clock.days],
-    ["Hrs", clock.hours],
-    ["Min", clock.minutes],
-    ["Sec", clock.seconds],
-  ];
-
-  return (
-    <div className="hero-count-plate" aria-label="Inaugural release, 25 December 2026">
-      <p className="hero-count-kicker">Inaugural release · 25 December 2026</p>
-      <ol className="hero-count-grid">
-        {units.map(([label, value]) => (
-          <li key={label}>
-            <span>{String(value).padStart(2, "0")}</span>
-            <small>{label}</small>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
 function HeroCentre() {
   const { reduced } = useContext(FilmContext);
   const [mark, setMark] = useState(true);
-  const [count, setCount] = useState(false);
   const [list, setList] = useState(false);
 
   useEffect(() => {
     if (reduced) return undefined;
-    const release = window.setTimeout(() => setMark(false), 2800);
-    const showCount = window.setTimeout(() => setCount(true), 3300);
-    const hideCount = window.setTimeout(() => setCount(false), 6500);
-    const showList = window.setTimeout(() => setList(true), 7000);
+    const release = window.setTimeout(() => setMark(false), 3000);
+    const showList = window.setTimeout(() => setList(true), 3500);
     return () => {
       window.clearTimeout(release);
-      window.clearTimeout(showCount);
-      window.clearTimeout(hideCount);
       window.clearTimeout(showList);
     };
   }, [reduced]);
 
   const wordClass = reduced || mark ? "noir-word" : "noir-word is-released";
-  const countClass = reduced || count ? "hero-count is-visible" : "hero-count";
   const listClass = reduced || list ? "hero-invite is-visible" : "hero-invite";
 
   return (
@@ -321,9 +289,6 @@ function HeroCentre() {
       <h1 className={wordClass} aria-hidden={reduced || mark ? undefined : true}>
         MURA
       </h1>
-      <div className={countClass} inert={reduced || count ? undefined : true}>
-        <HeroCountdown />
-      </div>
       <div className={listClass} inert={reduced || list ? undefined : true}>
         <Invitation variant="film" />
       </div>

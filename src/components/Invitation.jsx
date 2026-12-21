@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { CompactLaunch } from "./Countdown.jsx";
 import { house } from "../config/house.js";
 
 const messages = {
@@ -7,10 +6,8 @@ const messages = {
   unconfigured: `The list is not open yet. Please write to ${house.email}.`,
   unavailable: `The address could not be recorded. Please write to ${house.email}.`,
   rejected: `The address could not be recorded. Please write to ${house.email}.`,
-  recorded:
-    "Your invitation request has been recorded. We will write ahead of the opening on 25 December 2026.",
-  already:
-    "This address is already recorded. We will write ahead of the opening on 25 December 2026.",
+  recorded: "Your invitation request has been recorded. We will write ahead of the inaugural private viewing.",
+  already: "This address is already recorded. We will write ahead of the inaugural private viewing.",
 };
 
 export default function Invitation({ embedded = false, variant = "page" }) {
@@ -56,10 +53,8 @@ export default function Invitation({ embedded = false, variant = "page" }) {
   if (film) {
     return (
       <form className="hero-invite-card" onSubmit={onSubmit} noValidate>
-        <div className="hero-invite-head">
-          <p className="hero-invite-label">Private invitation list</p>
-          <CompactLaunch />
-        </div>
+        <p className="hero-invite-label">Inaugural release · Private viewing</p>
+        <p className="hero-invite-copy">Addresses are received for the private viewing.</p>
         <div className="hero-invite-row">
           <label className="sr-only" htmlFor="hero-invite-email">
             Email address
@@ -94,7 +89,7 @@ export default function Invitation({ embedded = false, variant = "page" }) {
         <p className="eyebrow">Correspondence</p>
         <h2>Request an invitation</h2>
         <p className="lede">
-          Leave an email address to be notified when the collection opens on 25 December 2026.
+          Leave an email address to be written to ahead of the inaugural private viewing.
         </p>
       </div>
       <form onSubmit={onSubmit} noValidate>

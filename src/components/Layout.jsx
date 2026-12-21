@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { house, LAUNCH_LABEL } from "../config/house.js";
+import { house } from "../config/house.js";
 
 export default function Layout() {
   const isHome = useLocation().pathname === "/";
@@ -33,7 +33,6 @@ export default function Layout() {
         <div>
           <p className="wordmark">MURA</p>
           <p>Framed prints, made to order.</p>
-          <p>Opens {LAUNCH_LABEL}.</p>
         </div>
         <address>
           {house.address.map((line) => (

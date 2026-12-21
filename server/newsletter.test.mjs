@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { dimensionLabel, formatEur, formatPrice, formatZar, works } from "../src/config/catalogue.js";
 import { acquireUrl, SHOPIFY_STORE_DOMAIN } from "../src/config/store.js";
-import { LAUNCH_ISO } from "../src/config/house.js";
 import { recordInvitation } from "./newsletter.mjs";
 
 test("Intombi I prices and size stay in one catalogue record", () => {
@@ -23,10 +22,6 @@ test("Acquire links use the current store and the Intombi I handle", () => {
   assert.equal(SHOPIFY_STORE_DOMAIN, "1kb6jx-z2.myshopify.com");
   const url = acquireUrl("intombi-i", "68670507548781");
   assert.equal(url, "https://1kb6jx-z2.myshopify.com/products/intombi-i?variant=68670507548781");
-});
-
-test("opening moment is 25 December 2026 00:00 SAST", () => {
-  assert.equal(new Date(LAUNCH_ISO).toISOString(), "2026-12-24T22:00:00.000Z");
 });
 
 test("invitation list records an address when the Storefront token is absent", async () => {
