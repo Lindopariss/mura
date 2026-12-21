@@ -2296,10 +2296,19 @@ h2,
   font-weight: 400;
 }
 
+.directory h2 {
+  margin: 0 0 1.2rem;
+}
+
 .directory-note,
 .directory-medium,
 .directory-plates p {
   line-height: 1.55;
+}
+
+.directory-note {
+  display: block;
+  margin: 0 0 1.9rem;
 }
 
 .directory-filters {
