@@ -1,0 +1,104 @@
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import Artwork from "../components/Artwork.jsx";
+import RoomView from "../components/RoomView.jsx";
+import { dimensionLabel, formatPrice, getWork } from "../config/catalogue.js";
+import { house } from "../config/house.js";
+import { acquireUrl } from "../config/store.js";
+import { useTemplate } from "../useTemplate.js";
+
+export default function Work() {
+  const { id } = useParams();
+  const { to } = useTemplate();
+  const work = getWork(id);
+  const [frameId, setFrameId] = useState(work?.frames[0]?.id ?? "");
+  const [room, setRoom] = useState(false);
+
+  useEffect(() => {
+    document.title = work ? `${work.title} — mura` : "Work — mura";
+  }, [work]);
+
+  if (!work) {
+    return (
+      <section className="monograph-page">
+        <h1>This work is not in the collection.</h1>
+        <p className="plate-actions">
+          <Link to={to("/collection")}>View the collection</Link>
+        </p>
+      </section>
+    );
+  }
+
+  const frame = work.frames.find((item) => item.id === frameId) ?? work.frames[0];
+  const enquire = `mailto:${house.email}?subject=${encodeURIComponent(work.title)}`;
+
+  if (work.pending || !work.image) {
+    return (
+      <section className="monograph-page">
+        <p className="movement-index">
+          <Link to={to("/collection")}>Collection</Link>
+        </p>
+        <h1>{work.title}</h1>
+        <p>This entry is held for private viewing. The plate will be named with the work.</p>
+        <p className="plate-actions">
+          <a href={enquire}>Enquire</a>
+        </p>
+      </section>
+    );
+  }
+
+  return (
+    <article className="monograph-page work-monograph">
+      <p className="movement-index">
+        <Link to={to("/collection")}>Collection</Link>
+        <span aria-hidden="true"> · </span>
+        Specimen Plate 01
+      </p>
+      <div className="plate-spread">
+        <figure className="plate-hang">
+          <Artwork work={work} />
+          <figcaption>
+            {work.title}. {work.medium}. {dimensionLabel(work)}.
+          </figcaption>
+        </figure>
+        <div className="plate-ledger">
+          <h1>{work.title}</h1>
+          <p className="quiet-line">Oil on canvas, 2026</p>
+          <p className="quiet-line">{dimensionLabel(work)}</p>
+          <p className="quiet-line">Printed archival certificate card</p>
+          <fieldset className="frames">
+            <legend>Frame</legend>
+            {work.frames.map((option) => (
+              <label key={option.id} className={option.id === frame.id ? "is-selected" : undefined}>
+                <input
+                  type="radio"
+                  name="work-frame"
+                  value={option.id}
+                  checked={option.id === frame.id}
+                  onChange={() => setFrameId(option.id)}
+                />
+                <span>{option.label}</span>
+                <strong>{formatPrice(option)}</strong>
+              </label>
+            ))}
+          </fieldset>
+          <p className="tax-note">
+            <a href="/#dispatch">Prices exclude local import VAT & duties</a>
+          </p>
+          <div className="quiet-actions">
+            <a className="quiet-acquire" href={acquireUrl(work.handle, frame.variantId)} rel="noreferrer">
+              Acquire
+            </a>
+            <a className="quiet-enquire" href={enquire}>
+              Enquire
+            </a>
+            <button type="button" className="quiet-enquire" onClick={() => setRoom(true)}>
+              View in the room
+            </button>
+          </div>
+        </div>
+      </div>
+      {room && frame ? <RoomView work={work} frame={frame} onClose={() => setRoom(false)} /> : null}
+    </article>
+  );
+}

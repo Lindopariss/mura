@@ -1,0 +1,444 @@
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import Artwork from "../components/Artwork.jsx";
+import Directory from "../components/Directory.jsx";
+import Invitation from "../components/Invitation.jsx";
+import RoomView from "../components/RoomView.jsx";
+import { dimensionLabel, formatPrice, works } from "../config/catalogue.js";
+import { DISPATCH, house } from "../config/house.js";
+import { filters, mission, pillars } from "../config/story.js";
+import { acquireUrl } from "../config/store.js";
+import { useTemplate } from "../useTemplate.js";
+
+const intombi = works[0];
+const ugogo = works[1];
+const forthcoming = works[2];
+const aluminium = intombi.frames[0];
+const wood = intombi.frames[1];
+
+function FrameChoice({ frameId, setFrameId, name }) {
+  return (
+    <fieldset className="frames">
+      <legend>Frame</legend>
+      {intombi.frames.map((option) => (
+        <label key={option.id} className={option.id === frameId ? "is-selected" : undefined}>
+          <input
+            type="radio"
+            name={name}
+            value={option.id}
+            checked={option.id === frameId}
+            onChange={() => setFrameId(option.id)}
+          />
+          <span>{option.label}</span>
+          <strong>{formatPrice(option)}</strong>
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
+function Pillars({ className = "pillars" }) {
+  return (
+    <ol className={className}>
+      {pillars.map((pillar) => (
+        <li key={pillar.n}>
+          <span>{pillar.n}</span>
+          <strong>{pillar.title}</strong>
+          <p>{pillar.text}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function CatalogueLanding() {
+  const { to } = useTemplate();
+  const [filter, setFilter] = useState("All");
+  const indexed = works.filter((work) => filter === "All" || work.categories?.includes(filter));
+
+  return (
+    <div className="cat">
+      <header className="cat-bar">
+        <Link to={to("/")}>mura</Link>
+        <a href="#works">Works · Archive</a>
+        <a href="#house">Exhibitions</a>
+        <Link to={to("/contact")}>About</Link>
+      </header>
+      <section className="cat-hero">
+        <div className="cat-hero-copy">
+          <p className="kicker">Contemporary art house, Johannesburg</p>
+          <p className="cat-statement">{mission[0]}</p>
+          <a className="micro" href="#works">
+            Selected works ↓
+          </a>
+        </div>
+      </section>
+      <section className="cat-plates" id="works">
+        <article className="cat-plate">
+          <Artwork work={intombi} />
+          <div className="cat-meta">
+            <p>{intombi.title}</p>
+            <p>
+              {intombi.medium} · {dimensionLabel(intombi)}
+            </p>
+            <p>{intombi.year}</p>
+            <p>
+              {formatPrice(aluminium).replace(" / ", " · ")}
+            </p>
+          </div>
+        </article>
+        <article className="cat-plate">
+          <Artwork work={ugogo} />
+          <div className="cat-meta">
+            <p>{ugogo.title}</p>
+            <p>{ugogo.pendingNote}</p>
+            <p>
+              <a href={`mailto:${house.email}?subject=${encodeURIComponent(ugogo.title)}`}>Enquire</a>
+            </p>
+          </div>
+        </article>
+      </section>
+      <section className="cat-index" id="archive">
+        <h2>Archive index</h2>
+        <div className="cat-filters" role="tablist" aria-label="Archive">
+          {filters.map((item) => (
+            <button
+              key={item}
+              type="button"
+              role="tab"
+              aria-selected={filter === item}
+              className={filter === item ? "is-current" : undefined}
+              onClick={() => setFilter(item)}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+        <ul className="cat-rows">
+          {indexed.length ? (
+            indexed.map((work) => (
+              <li key={work.id}>
+                <span>Lot {work.lot}</span>
+                <strong>{work.title}</strong>
+                <span>{work.pending ? work.pendingNote : `${work.medium} · ${dimensionLabel(work)}`}</span>
+              </li>
+            ))
+          ) : (
+            <li>
+              <span>—</span>
+              <strong>Forthcoming</strong>
+              <span>Entries in this register are not yet announced.</span>
+            </li>
+          )}
+        </ul>
+      </section>
+      <section className="cat-house" id="house">
+        <h2>The house and artist authorship</h2>
+        {mission.slice(1).map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+        <Pillars className="pillars pillars-line" />
+        <p>
+          Viewing room: {house.address.join(", ")}. Correspondence:{" "}
+          <a href={`mailto:${house.email}`}>{house.email}</a>.
+        </p>
+      </section>
+      <Invitation />
+    </div>
+  );
+}
+
+export function NoireLanding() {
+  const { to } = useTemplate();
+  return (
+    <FilmScope>
+    <div className="noir">
+      <section className="noir-hero">
+        <HeroFilm />
+        <div className="noir-veil" aria-hidden="true" />
+        <div className="noir-hero-frame">
+          <header className="noir-bar">
+            <nav aria-label="Primary">
+              <Link to={to("/about")}>About</Link>
+              <a href="#acquire">Acquire</a>
+              <a href="#directory">Directory</a>
+              <Link to={to("/objects")}>Objects</Link>
+              <Link to={to("/representation")}>Representation</Link>
+              <Link to={to("/imprint")}>Imprint</Link>
+            </nav>
+          </header>
+          <HeroCentre />
+          <div className="noir-filter">
+            <a href="#acquire">Acquire →</a>
+            <HeroToggle />
+          </div>
+        </div>
+      </section>
+      <section className="movement movement-plate" id="acquire">
+        <p className="movement-index">I.</p>
+        <div className="quiet-plate">
+          <figure className="plate-hang">
+            <Artwork work={intombi} />
+          </figure>
+          <div className="quiet-meta">
+            <h2>Intombi I</h2>
+            <p>Oil on canvas, 2026</p>
+            <p>70 × 100 cm</p>
+            <p>€1,450 / R27,403 (Aluminium) · €1,250 / R23,623 (Wood)</p>
+            <p>
+              <Link to={to(`/collection/${intombi.id}`)}>View more details</Link>
+            </p>
+            <p className="tax-note">
+              <a href="#dispatch">Prices exclude local import VAT & duties</a>
+            </p>
+            <div className="quiet-actions">
+              <a className="quiet-acquire" href={acquireUrl(intombi.handle, aluminium.variantId)} rel="noreferrer">
+                Acquire
+              </a>
+              <a className="quiet-enquire" href={`mailto:${house.email}?subject=${encodeURIComponent("Intombi I")}`}>
+                Enquire
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="movement movement-directory" id="directory">
+        <p className="movement-index">II.</p>
+        <Directory />
+      </section>
+      <section className="movement movement-objects" id="objects">
+        <p className="movement-index">III.</p>
+        <h2>Objects</h2>
+        <p className="quiet-line">Numbered wearable editions, made to order.</p>
+        <p>
+          <Link to={to("/objects")}>View objects</Link>
+        </p>
+      </section>
+      <section className="movement movement-acquire" id="dispatch">
+        <p className="movement-index">IV.</p>
+        <div className="acquire-spread">
+          <h2>Dispatch</h2>
+          <dl className="customs-ledger">
+            <div>
+              <dt>Crating</dt>
+              <dd>Museum-grade crating in Johannesburg; insured courier to the EU, UK, Switzerland, and South Africa.</dd>
+            </div>
+            <div>
+              <dt>Insurance</dt>
+              <dd>Full transit insurance, with inspection on arrival.</dd>
+            </div>
+            <div>
+              <dt>Import VAT and duties</dt>
+              <dd>Prices exclude destination VAT, taxes, and duties. mura supplies the invoice, tariff class, and provenance papers.</dd>
+            </div>
+            <div>
+              <dt>Documentation</dt>
+              <dd>Printed archival certificate card.</dd>
+            </div>
+            <div>
+              <dt>Private viewing</dt>
+              <dd>
+                <a href="mailto:enquiries@mura.gallery?subject=Private%20Viewing%20Request%20—%20Intombi%20I">
+                  15-minute daylight viewing of Intombi I
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <Invitation />
+      </section>
+    </div>
+    </FilmScope>
+  );
+}
+
+const FilmContext = createContext(null);
+
+function FilmScope({ children }) {
+  const videoRef = useRef(null);
+  const [reduced, setReduced] = useState(false);
+  const [playing, setPlaying] = useState(true);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => {
+      setReduced(query.matches);
+      setPlaying(!query.matches);
+    };
+    apply();
+    query.addEventListener("change", apply);
+    return () => query.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (playing && !reduced) {
+      video.play().catch(() => setPlaying(false));
+    } else {
+      video.pause();
+    }
+  }, [playing, reduced]);
+
+  return (
+    <FilmContext.Provider value={{ videoRef, reduced, playing, toggle: () => setPlaying((value) => !value) }}>
+      {children}
+    </FilmContext.Provider>
+  );
+}
+
+function HeroCentre() {
+  const { reduced } = useContext(FilmContext);
+  const [mark, setMark] = useState(true);
+  const [list, setList] = useState(false);
+
+  useEffect(() => {
+    if (reduced) return undefined;
+    const release = window.setTimeout(() => setMark(false), 3000);
+    const showList = window.setTimeout(() => setList(true), 3500);
+    return () => {
+      window.clearTimeout(release);
+      window.clearTimeout(showList);
+    };
+  }, [reduced]);
+
+  const wordClass = reduced || mark ? "noir-word" : "noir-word is-released";
+  const listClass = reduced || list ? "hero-invite is-visible" : "hero-invite";
+
+  return (
+    <div className={reduced ? "noir-centre is-still" : "noir-centre"}>
+      <h1 className={wordClass} aria-hidden={reduced || mark ? undefined : true}>
+        mura
+      </h1>
+      <div className={listClass} inert={reduced || list ? undefined : ""}>
+        <Invitation variant="film" />
+      </div>
+    </div>
+  );
+}
+
+function HeroFilm() {
+  const { videoRef, reduced } = useContext(FilmContext);
+  return (
+    <video
+      ref={videoRef}
+      className="noir-video"
+      autoPlay={!reduced}
+      loop
+      muted
+      playsInline
+      preload="auto"
+      poster="/media/mura-real-poster.jpg"
+    >
+      <source src="/media/mura-real-showreel.mp4" type="video/mp4" />
+    </video>
+  );
+}
+
+function HeroToggle() {
+  const { playing, reduced, toggle } = useContext(FilmContext);
+  return (
+    <button type="button" className="noir-play" aria-pressed={playing && !reduced} onClick={toggle}>
+      {playing && !reduced ? "Pause" : "Play"}
+    </button>
+  );
+}
+
+function RoomToggle({ frame }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" className="button button-quiet" onClick={() => setOpen(true)}>
+        View in the room
+      </button>
+      {open ? <RoomView work={intombi} frame={frame} onClose={() => setOpen(false)} /> : null}
+    </>
+  );
+}
+
+export function AteliersLanding() {
+  const { to } = useTemplate();
+  const [frameId, setFrameId] = useState(aluminium.id);
+  const frame = intombi.frames.find((item) => item.id === frameId);
+
+  return (
+    <div className="atl">
+      <header className="atl-bar">
+        <Link to={to("/")}>mura</Link>
+        <nav>
+          <a href="#collection">Collection</a>
+          <a href="#house">House</a>
+          <a href="#archive">Archive</a>
+        </nav>
+        <Link to={to("/contact")}>Enquire</Link>
+      </header>
+      <section className="atl-hero">
+        <p className="atl-word" aria-hidden="true">
+          mura
+        </p>
+        <figure>
+          <Artwork work={intombi} />
+          <figcaption>
+            {intombi.title}. {intombi.medium}. {dimensionLabel(intombi)}.
+          </figcaption>
+        </figure>
+        <p className="atl-cue">Inaugural edition · 2026 — scroll to enter the house</p>
+      </section>
+      <section className="atl-spread" id="house">
+        <h2>Transforming South African street art into enduring cultural works</h2>
+        {mission.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </section>
+      <section id="archive">
+        <h2>The house</h2>
+        <Pillars className="pillars pillars-row" />
+      </section>
+      <section className="atl-collection" id="collection">
+        <h2>Inaugural collection</h2>
+        <article>
+          <Artwork work={intombi} />
+          <div>
+            <h3>{intombi.title}</h3>
+            <p>
+              {intombi.medium}. {dimensionLabel(intombi)}. {intombi.year}.
+            </p>
+            <p>{intombi.certificate}.</p>
+            <FrameChoice frameId={frameId} setFrameId={setFrameId} name="atl-frame" />
+            <div className="actions">
+              <a className="button" href={acquireUrl(intombi.handle, frame.variantId)} rel="noreferrer">
+                Acquire
+              </a>
+              <Link className="button button-quiet" to={to("/collection")}>
+                View the collection
+              </Link>
+            </div>
+          </div>
+        </article>
+        <article>
+          <Artwork work={ugogo} />
+          <div>
+            <h3>{ugogo.title}</h3>
+            <p>{ugogo.pendingNote}</p>
+            <p>
+              <a href={`mailto:${house.email}?subject=${encodeURIComponent(ugogo.title)}`}>Enquire</a>
+            </p>
+          </div>
+        </article>
+        <article>
+          <h3>{forthcoming.title}</h3>
+          <p>{forthcoming.pendingNote}</p>
+        </article>
+      </section>
+      <section className="atl-auth">
+        <h2>Artist authorship and provenance</h2>
+        <p>
+          Artists retain authorship of their work. Each acquired print is accompanied by a printed archival
+          certificate card. {DISPATCH} {house.address.join(", ")}.{" "}
+          <a href={`mailto:${house.email}`}>{house.email}</a>.
+        </p>
+      </section>
+      <Invitation />
+    </div>
+  );
+}
