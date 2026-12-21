@@ -159,7 +159,7 @@ export function NoireLanding() {
         <div className="noir-hero-frame">
           <header className="noir-bar">
             <nav aria-label="Primary">
-              <a href="#story">The House</a>
+              <Link to={to("/about")}>About</Link>
               <a href="#acquire">Acquire</a>
               <a href="#directory">Directory</a>
               <Link to={to("/objects")}>Objects</Link>
@@ -174,19 +174,8 @@ export function NoireLanding() {
           </div>
         </div>
       </section>
-      <section className="movement movement-house" id="story">
-        <p className="movement-index">I.</p>
-        <div className="house-spread">
-          <h2>The House</h2>
-          <div className="house-prose">
-            <p>mura keeps South African street art, muralism, and emerging work for private collectors.</p>
-            <p>Artists retain ownership. The house is rooted in Johannesburg.</p>
-            <p className="house-sign">mura · Johannesburg</p>
-          </div>
-        </div>
-      </section>
       <section className="movement movement-plate" id="acquire">
-        <p className="movement-index">II.</p>
+        <p className="movement-index">I.</p>
         <div className="quiet-plate">
           <figure className="plate-hang">
             <Artwork work={intombi} />
@@ -214,8 +203,16 @@ export function NoireLanding() {
         </div>
       </section>
       <section className="movement movement-directory" id="directory">
-        <p className="movement-index">III.</p>
+        <p className="movement-index">II.</p>
         <Directory />
+      </section>
+      <section className="movement movement-objects" id="objects">
+        <p className="movement-index">III.</p>
+        <h2>Objects</h2>
+        <p className="quiet-line">Numbered wearable editions, made to order.</p>
+        <p>
+          <Link to={to("/objects")}>View objects</Link>
+        </p>
       </section>
       <section className="movement movement-acquire" id="dispatch">
         <p className="movement-index">IV.</p>

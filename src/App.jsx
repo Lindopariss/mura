@@ -3,6 +3,7 @@ import Layout from "./components/Layout.jsx";
 import Collection from "./pages/Collection.jsx";
 import DirectoryPage from "./pages/Directory.jsx";
 import Contact from "./pages/Contact.jsx";
+import About from "./pages/About.jsx";
 import Home from "./pages/Home.jsx";
 import Imprint from "./pages/Imprint.jsx";
 import Objects from "./pages/Objects.jsx";
@@ -15,6 +16,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
+          <Route path="about" element={<About />} />
           <Route path="collection" element={<Collection />} />
           <Route path="directory" element={<DirectoryPage />} />
           <Route path="objects" element={<Objects />} />

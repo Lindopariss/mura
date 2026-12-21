@@ -2091,6 +2091,22 @@ html[data-template="2"] body {
   line-height: 1.55;
 }
 
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.4rem;
+  margin-top: 2rem;
+}
+
+.about-links a,
+.movement-objects a {
+  color: #0a0c0f;
+}
+
+.movement-objects h2 {
+  margin-bottom: 0.8rem;
+}
+
 .house-sign {
   margin-top: 1.4rem;
   letter-spacing: 0.16em;

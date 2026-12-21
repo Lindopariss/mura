@@ -20,7 +20,7 @@ export default function Layout() {
             mura
           </Link>
           <nav aria-label="Primary">
-            <Link to="/#story">The House</Link>
+            <Link to="/about">About</Link>
             <Link to="/#acquire">Acquire</Link>
             <Link to="/directory">Directory</Link>
             <Link to="/objects">Objects</Link>
@@ -44,7 +44,7 @@ export default function Layout() {
         </address>
         <div className="footer-contact">
           <a href={`mailto:${house.email}`}>{house.email}</a>
-          <Link to="/#story">The House</Link>
+          <Link to="/about">About</Link>
           <Link to="/#acquire">Acquire</Link>
           <Link to="/directory">Directory</Link>
           <Link to="/objects">Objects</Link>
