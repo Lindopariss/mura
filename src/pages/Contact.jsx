@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { house } from "../config/house.js";
+import { DISPATCH, house } from "../config/house.js";
 
 export default function Contact() {
   useEffect(() => {
@@ -7,15 +7,15 @@ export default function Contact() {
   }, []);
 
   return (
-    <section className="page contact-page">
-      <header className="page-head">
-        <p className="eyebrow">Enquire</p>
+    <section className="monograph-page">
+      <header className="monograph-head">
+        <p className="movement-index">Enquire</p>
         <h1>Correspondence</h1>
-        <p className="lede">
-          Enquiries regarding Intombi I, and requests concerning the collection, are received at the address below.
+        <p>
+          Enquiries regarding Intombi I, private viewings, and the collection are received at the address below.
         </p>
       </header>
-      <div className="contact-grid">
+      <div className="acquire-band">
         <div>
           <h2>Office</h2>
           <address>
@@ -29,7 +29,8 @@ export default function Contact() {
           <p>
             <a href={`mailto:${house.email}`}>{house.email}</a>
           </p>
-          <p className="inline-link">
+          <p>{DISPATCH}</p>
+          <p className="plate-actions">
             <a href="/#invitation">Request an invitation</a>
           </p>
         </div>

@@ -23,14 +23,35 @@ export function storefrontToken(env = process.env) {
   return typeof token === "string" ? token.trim() : "";
 }
 
+const PUBLIC_HOSTS = new Set([
+  "mura.apps.grok.bot",
+  "mura.gallery",
+  "www.mura.gallery",
+  "muragallery.com",
+  "www.muragallery.com",
+]);
+
+function firstHost(value) {
+  if (typeof value !== "string" || !value.trim()) return "";
+  return value.split(",")[0].trim().toLowerCase();
+}
+
+function hostName(value) {
+  return firstHost(value).replace(/:\d+$/, "");
+}
+
 function originAllowed(headers) {
   const site = headers["sec-fetch-site"];
   if (site && site !== "same-origin" && site !== "none") return false;
   const origin = headers.origin;
-  const host = headers.host;
   if (!origin) return true;
   try {
-    return new URL(origin).host === host;
+    const originHost = new URL(origin).host.toLowerCase();
+    const requestHosts = [firstHost(headers.host), firstHost(headers["x-forwarded-host"])].filter(Boolean);
+    if (requestHosts.includes(originHost)) return true;
+    const originName = hostName(originHost);
+    if (!PUBLIC_HOSTS.has(originName)) return false;
+    return requestHosts.some((host) => host === originHost || PUBLIC_HOSTS.has(hostName(host)));
   } catch {
     return false;
   }

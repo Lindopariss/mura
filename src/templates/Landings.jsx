@@ -174,58 +174,125 @@ export function NoireLanding() {
           </div>
         </div>
       </section>
-      <section className="noir-essay" id="story">
-        <h2>The House</h2>
-        {mission.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </section>
-      <section id="pillars">
-        <h2>Five pillars</h2>
-        <Pillars />
-      </section>
-      <section className="noir-works" id="collection">
-        <article>
-          <Artwork work={intombi} />
-          <div>
-            <p className="lot">Lot {intombi.lot}</p>
-            <h2>{intombi.title}</h2>
+      <section className="movement movement-house" id="story">
+        <p className="movement-index">I.</p>
+        <div className="house-spread">
+          <h2>The House</h2>
+          <div className="house-prose">
             <p>
-              {intombi.medium}. {dimensionLabel(intombi)}. {intombi.year}.
+              MURA is a contemporary art house for South African street art, muralism, and emerging practice.
+              Walls fade. The house keeps the work: original pieces, numbered editions, publications, and
+              exhibitions, held for collectors who expect a record as careful as the painting.
             </p>
-            <p>{intombi.certificate}.</p>
-            <p>{DISPATCH}</p>
+            <p>
+              Artists retain ownership of their work and earn a sustainable income from it. The first audience
+              is in London, Paris, Zurich, Berlin, and Milan. South Africa remains the source, and the second
+              address of the house.
+            </p>
+            <ol className="programme">
+              <li><span>I</span> Original works</li>
+              <li><span>II</span> Numbered limited editions</li>
+              <li><span>III</span> Publications and monographs</li>
+              <li><span>IV</span> Exhibitions and private viewings</li>
+              <li><span>V</span> Curated design objects</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <section className="movement movement-plate" id="collection">
+        <p className="movement-index">II. Plate 01</p>
+        <div className="plate-spread">
+          <figure className="plate-hang">
+            <Artwork work={intombi} />
+            <figcaption>Plate 01. {intombi.title}. {intombi.year}.</figcaption>
+          </figure>
+          <div className="plate-ledger">
+            <h2>{intombi.title}</h2>
+            <dl>
+              <div>
+                <dt>Medium</dt>
+                <dd>{intombi.medium}</dd>
+              </div>
+              <div>
+                <dt>Dimensions</dt>
+                <dd>{dimensionLabel(intombi)}</dd>
+              </div>
+              <div>
+                <dt>Framed Aluminium</dt>
+                <dd>{formatPrice(aluminium)}</dd>
+              </div>
+              <div>
+                <dt>Framed Wood</dt>
+                <dd>{formatPrice(wood)}</dd>
+              </div>
+              <div>
+                <dt>Documentation</dt>
+                <dd>Printed archival certificate card</dd>
+              </div>
+            </dl>
             <FrameChoice frameId={frameId} setFrameId={setFrameId} name="noir-frame" />
-            <div className="actions">
-              <a className="button" href={acquireUrl(intombi.handle, frame.variantId)} rel="noreferrer">
+            <div className="plate-actions">
+              <a href={acquireUrl(intombi.handle, frame.variantId)} rel="noreferrer">
                 Acquire
               </a>
+              <Link to={to(`/works/${intombi.id}`)}>View the work</Link>
               <RoomToggle frame={frame} />
             </div>
           </div>
-        </article>
-        <article>
-          <Artwork work={ugogo} />
-          <div>
-            <p className="lot">Lot {ugogo.lot}</p>
-            <h2>{ugogo.title}</h2>
-            <p>{ugogo.pendingNote}</p>
-            <p>
-              <a href={`mailto:${house.email}?subject=${encodeURIComponent(ugogo.title)}`}>Enquire</a>
-            </p>
+        </div>
+      </section>
+      <section className="movement movement-index" id="exhibitions">
+        <p className="movement-index">III.</p>
+        <h2>The Inaugural Index</h2>
+        <ol className="index-rows">
+          <li>
+            <span>Plate 01</span>
+            <strong>Intombi I</strong>
+            <span>Oil on canvas · 70 × 100 cm</span>
+            <span>Available by private enquiry</span>
+          </li>
+          <li>
+            <span>Plate 02</span>
+            <strong>Forthcoming — Johannesburg</strong>
+            <span></span>
+            <span>Private viewing</span>
+          </li>
+          <li>
+            <span>Plate 03</span>
+            <strong>Forthcoming — eThekwini</strong>
+            <span></span>
+            <span>Private viewing</span>
+          </li>
+          <li>
+            <span>Monograph 01</span>
+            <strong>Forthcoming</strong>
+            <span></span>
+            <span>Private viewing</span>
+          </li>
+        </ol>
+      </section>
+      <section className="movement movement-acquire" id="invitation">
+        <p className="movement-index">IV.</p>
+        <div className="acquire-spread">
+          <h2>Private acquisitions and international dispatch</h2>
+          <div className="acquire-band">
+            <div>
+              <h3>Crating and transit</h3>
+              <p>{DISPATCH}</p>
+              <p>Each work travels insured, in museum-grade crating, to Europe, to South Africa, and onward.</p>
+            </div>
+            <div>
+              <h3>Certification and viewing</h3>
+              <p>Every acquired print is accompanied by a printed archival certificate card.</p>
+              <p>
+                Private viewing appointments are arranged by writing to{" "}
+                <a href={`mailto:${house.email}`}>{house.email}</a>, or at {house.address.join(", ")}.
+              </p>
+            </div>
           </div>
-        </article>
-        <article className="noir-forthcoming">
-          <p className="lot">Lot {forthcoming.lot}</p>
-          <h2>{forthcoming.title}</h2>
-          <p>{forthcoming.pendingNote}</p>
-        </article>
+        </div>
+        <Invitation />
       </section>
-      <section id="exhibitions">
-        <h2>Exhibitions</h2>
-        <p>Private viewings at {house.address.join(", ")}. International presentations will be announced.</p>
-      </section>
-      <Invitation />
     </div>
     </FilmScope>
   );
@@ -289,7 +356,7 @@ function HeroCentre() {
       <h1 className={wordClass} aria-hidden={reduced || mark ? undefined : true}>
         MURA
       </h1>
-      <div className={listClass} inert={reduced || list ? undefined : true}>
+      <div className={listClass} inert={reduced || list ? undefined : ""}>
         <Invitation variant="film" />
       </div>
     </div>
@@ -328,7 +395,7 @@ function RoomToggle({ frame }) {
   return (
     <>
       <button type="button" className="button button-quiet" onClick={() => setOpen(true)}>
-        View in room
+        View in the room
       </button>
       {open ? <RoomView work={intombi} frame={frame} onClose={() => setOpen(false)} /> : null}
     </>

@@ -74,6 +74,22 @@ test("a stored invitation is still kept when a later Shopify call fails", async 
   assert.equal(JSON.stringify(result).includes("configured"), false);
 });
 
+test("a hosted invitation is accepted when the forwarded host matches the public origin", async () => {
+  const result = await recordInvitation({
+    email: "collector@example.com",
+    env: {},
+    save: async () => ({ already: false }),
+    headers: {
+      host: "internal.apps.local",
+      "x-forwarded-host": "mura.apps.grok.bot",
+      origin: "https://mura.apps.grok.bot",
+      "sec-fetch-site": "same-origin",
+    },
+  });
+  assert.equal(result.status, 200);
+  assert.equal(result.body.ok, true);
+});
+
 test("a cross-site invitation is refused before any token is used", async () => {
   const result = await recordInvitation({
     email: "collector@example.com",

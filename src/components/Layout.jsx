@@ -20,7 +20,8 @@ export default function Layout() {
             MURA
           </Link>
           <nav aria-label="Primary">
-            <Link to="/collection">View the collection</Link>
+            <Link to="/#story">The House</Link>
+            <Link to="/collection">Collection</Link>
             <Link to="/contact">Enquire</Link>
             <a href="/#invitation">Request an invitation</a>
           </nav>
@@ -32,7 +33,7 @@ export default function Layout() {
       <footer className="site-footer">
         <div>
           <p className="wordmark">MURA</p>
-          <p>Framed prints, made to order.</p>
+          <p>Contemporary art house</p>
         </div>
         <address>
           {house.address.map((line) => (
