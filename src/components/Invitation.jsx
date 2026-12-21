@@ -6,6 +6,7 @@ const messages = {
   unconfigured: `The list is not open yet. Please write to ${house.email}.`,
   unavailable: `The address could not be recorded. Please write to ${house.email}.`,
   rejected: `The address could not be recorded. Please write to ${house.email}.`,
+  limited: `The list has received several requests. Please wait, or write to ${house.email}.`,
   recorded: "Your invitation request has been recorded. We will write ahead of the inaugural private viewing.",
   already: "This address is already recorded. We will write ahead of the inaugural private viewing.",
 };
@@ -40,6 +41,8 @@ export default function Invitation({ embedded = false, variant = "page" }) {
         setEmail("");
       } else if (response.status === 404 || response.status === 503 || body.error === "unconfigured") {
         setNotice(messages.unconfigured);
+      } else if (response.status === 429 || body.error === "limited") {
+        setNotice(messages.limited);
       } else {
         setNotice(messages[body.error] || messages.unavailable);
       }
@@ -74,6 +77,10 @@ export default function Invitation({ embedded = false, variant = "page" }) {
             {pending ? "Sending" : "Request an invitation"}
           </button>
         </div>
+        <p className="invite-consent">
+          By requesting an invitation, you agree to receive MURA private viewing and release correspondence
+          (including via our Shopify collector registry once active). You may withdraw consent at any time.
+        </p>
         {notice ? (
           <p className="hero-invite-note" role="status">
             {notice}
@@ -109,6 +116,10 @@ export default function Invitation({ embedded = false, variant = "page" }) {
             {pending ? "Sending" : "Request an invitation"}
           </button>
         </div>
+        <p className="invite-consent">
+          By requesting an invitation, you agree to receive MURA private viewing and release correspondence
+          (including via our Shopify collector registry once active). You may withdraw consent at any time.
+        </p>
         {notice ? (
           <p className="form-notice" role="status">
             {notice}

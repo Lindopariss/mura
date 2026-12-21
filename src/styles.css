@@ -2153,7 +2153,87 @@ html[data-template="2"] .site-footer .wordmark {
   color: #0a0c0f;
 }
 
+.founder-note {
+  margin: 2rem 0 0;
+  padding: 1.2rem 0 0;
+  border-top: 1px solid #d4d8dd;
+}
+
+.founder-note p {
+  margin: 0 0 1rem;
+  max-width: 38rem;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.45;
+  color: #0a0c0f;
+}
+
+.founder-note footer {
+  display: grid;
+  gap: 0.15rem;
+  color: #4e657d;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.customs-ledger {
+  margin: 1.4rem 0 0;
+}
+
+.customs-ledger div {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid #d4d8dd;
+}
+
+.customs-ledger dt {
+  color: #4e657d;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.customs-ledger dd {
+  margin: 0;
+  max-width: 40rem;
+  line-height: 1.55;
+}
+
+.invite-consent {
+  margin: 0.7rem 0 0;
+  max-width: 36rem;
+  color: #4e657d;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.hero-invite-card .invite-consent {
+  color: #d4d8dd;
+}
+
+.imprint-copy {
+  margin-top: 2.5rem;
+  max-width: 40rem;
+}
+
+.imprint-copy h2 {
+  margin: 1.6rem 0 0.6rem;
+  font-size: 1.5rem;
+}
+
+.imprint-copy p {
+  margin: 0 0 0.9rem;
+  line-height: 1.6;
+}
+
 @media (max-width: 860px) {
+  .customs-ledger div {
+    grid-template-columns: 1fr;
+  }
+
   .noir section.movement,
   .monograph-page {
     width: min(100% - 2rem, 78rem);

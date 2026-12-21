@@ -189,6 +189,17 @@ export function NoireLanding() {
               is in London, Paris, Zurich, Berlin, and Milan. South Africa remains the source, and the second
               address of the house.
             </p>
+            <blockquote className="founder-note">
+              <p>
+                The house began in Johannesburg, from the conviction that a work which leaves a wall should
+                not leave the artist unnamed. MURA keeps that record, and places the work with collectors
+                who will hold it with the same care.
+              </p>
+              <footer>
+                <span>Lindokuhle Mkhize</span>
+                <span>Founder — Johannesburg</span>
+              </footer>
+            </blockquote>
             <ol className="programme">
               <li><span>I</span> Original works</li>
               <li><span>II</span> Numbered limited editions</li>
@@ -237,6 +248,9 @@ export function NoireLanding() {
               </a>
               <Link to={to(`/works/${intombi.id}`)}>View the work</Link>
               <RoomToggle frame={frame} />
+              <a href="mailto:enquiries@mura.gallery?subject=Private%20Viewing%20Request%20—%20Intombi%20I">
+                Request a private viewing
+              </a>
             </div>
           </div>
         </div>
@@ -275,21 +289,41 @@ export function NoireLanding() {
         <p className="movement-index">IV.</p>
         <div className="acquire-spread">
           <h2>Private acquisitions and international dispatch</h2>
-          <div className="acquire-band">
+          <dl className="customs-ledger">
             <div>
-              <h3>Crating and transit</h3>
-              <p>{DISPATCH}</p>
-              <p>Each work travels insured, in museum-grade crating, to Europe, to South Africa, and onward.</p>
+              <dt>Crating and transit</dt>
+              <dd>
+                Museum-grade crating is prepared in Johannesburg. Insured fine-art courier serves the European
+                Union, the United Kingdom, and Switzerland, and domestic dispatch within South Africa.
+              </dd>
             </div>
             <div>
-              <h3>Certification and viewing</h3>
-              <p>Every acquired print is accompanied by a printed archival certificate card.</p>
-              <p>
-                Private viewing appointments are arranged by writing to{" "}
-                <a href={`mailto:${house.email}`}>{house.email}</a>, or at {house.address.join(", ")}.
-              </p>
+              <dt>Insurance and inspection</dt>
+              <dd>Full transit insurance, with a condition inspection on arrival.</dd>
             </div>
-          </div>
+            <div>
+              <dt>European import VAT</dt>
+              <dd>
+                Original oil paintings qualify for reduced import VAT rates in European markets such as Germany.
+                A commercial invoice and provenance documentation accompany every shipment.
+              </dd>
+            </div>
+            <div>
+              <dt>Documentation</dt>
+              <dd>Every work is accompanied by a printed archival certificate card.</dd>
+            </div>
+            <div>
+              <dt>Private viewing</dt>
+              <dd>
+                A 15-minute live daylight viewing of Intombi I — brushwork, frame corner, and scale against a
+                wall — is arranged by writing to{" "}
+                <a href="mailto:enquiries@mura.gallery?subject=Private%20Viewing%20Request%20—%20Intombi%20I">
+                  Request a private viewing
+                </a>
+                , or at {house.address.join(", ")}.
+              </dd>
+            </div>
+          </dl>
         </div>
         <Invitation />
       </section>

@@ -87,6 +87,10 @@ export default function Work() {
             </div>
           </dl>
           <p>{DISPATCH}</p>
+          <p>
+            High-resolution daylight detail plates, and the printed certificate documentation, are available
+            on request during a private viewing.
+          </p>
           <fieldset className="frames">
             <legend>Frame</legend>
             {work.frames.map((option) => (
@@ -111,6 +115,9 @@ export default function Work() {
               View in the room
             </button>
             <a href={enquire}>Enquire</a>
+            <a href="mailto:enquiries@mura.gallery?subject=Private%20Viewing%20Request%20—%20Intombi%20I">
+              Request a private viewing
+            </a>
           </div>
         </div>
       </div>

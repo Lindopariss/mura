@@ -3,6 +3,7 @@ import Layout from "./components/Layout.jsx";
 import Collection from "./pages/Collection.jsx";
 import Contact from "./pages/Contact.jsx";
 import Home from "./pages/Home.jsx";
+import Imprint from "./pages/Imprint.jsx";
 import Work from "./pages/Work.jsx";
 
 export default function App() {
@@ -14,6 +15,7 @@ export default function App() {
           <Route path="collection" element={<Collection />} />
           <Route path="works/:id" element={<Work />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="imprint" element={<Imprint />} />
         </Route>
       </Routes>
     </BrowserRouter>

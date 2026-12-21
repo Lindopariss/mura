@@ -42,6 +42,7 @@ export default function Layout() {
         </address>
         <div className="footer-contact">
           <a href={`mailto:${house.email}`}>{house.email}</a>
+          <Link to="/imprint">Imprint & Privacy</Link>
         </div>
         <p className="film-credit">
           Gallery footage: Venkatappa Art Gallery, Bengaluru (2026) 02 and 03 by Gpkp, Wikimedia Commons, CC BY-SA 4.0.

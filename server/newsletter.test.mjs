@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { dimensionLabel, formatEur, formatPrice, formatZar, works } from "../src/config/catalogue.js";
 import { acquireUrl, SHOPIFY_STORE_DOMAIN } from "../src/config/store.js";
-import { recordInvitation } from "./newsletter.mjs";
+import { invitationAllowed, recordInvitation } from "./newsletter.mjs";
 
 test("Intombi I prices and size stay in one catalogue record", () => {
   const work = works[0];
@@ -88,6 +88,16 @@ test("a hosted invitation is accepted when the forwarded host matches the public
   });
   assert.equal(result.status, 200);
   assert.equal(result.body.ok, true);
+});
+
+test("invitation requests from one address are limited within the window", () => {
+  const store = new Map();
+  const now = 1_000_000;
+  for (let i = 0; i < 6; i += 1) {
+    assert.equal(invitationAllowed("203.0.113.8", now + i, store), true);
+  }
+  assert.equal(invitationAllowed("203.0.113.8", now + 10, store), false);
+  assert.equal(invitationAllowed("203.0.113.9", now + 10, store), true);
 });
 
 test("a cross-site invitation is refused before any token is used", async () => {

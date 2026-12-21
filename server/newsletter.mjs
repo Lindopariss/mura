@@ -152,6 +152,27 @@ export function sendJson(res, status, body) {
   res.end(payload);
 }
 
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX = 6;
+const rateHits = new Map();
+
+export function clientAddress(req) {
+  const forwarded = req.headers?.["x-forwarded-for"];
+  if (typeof forwarded === "string" && forwarded.trim()) return forwarded.split(",")[0].trim();
+  return req.socket?.remoteAddress || "unknown";
+}
+
+export function invitationAllowed(key, now = Date.now(), store = rateHits) {
+  const recent = (store.get(key) || []).filter((stamp) => now - stamp < RATE_WINDOW_MS);
+  if (recent.length >= RATE_MAX) {
+    store.set(key, recent);
+    return false;
+  }
+  recent.push(now);
+  store.set(key, recent);
+  return true;
+}
+
 export async function handleNewsletter(req, res) {
   if (req.method === "OPTIONS") {
     res.statusCode = 204;
@@ -160,6 +181,11 @@ export async function handleNewsletter(req, res) {
   }
   if (req.method !== "POST") {
     sendJson(res, 405, { ok: false, error: "rejected" });
+    return;
+  }
+
+  if (!invitationAllowed(clientAddress(req))) {
+    sendJson(res, 429, { ok: false, error: "limited" });
     return;
   }
 
