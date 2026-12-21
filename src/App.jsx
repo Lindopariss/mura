@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout.jsx";
 import Collection from "./pages/Collection.jsx";
+import DirectoryPage from "./pages/Directory.jsx";
 import Contact from "./pages/Contact.jsx";
 import Home from "./pages/Home.jsx";
 import Imprint from "./pages/Imprint.jsx";
@@ -14,6 +15,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="collection" element={<Collection />} />
+          <Route path="directory" element={<DirectoryPage />} />
           <Route path="works/:id" element={<Work />} />
           <Route path="collection/:id" element={<Work />} />
           <Route path="representation" element={<Representation />} />

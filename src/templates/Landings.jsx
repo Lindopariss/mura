@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Artwork from "../components/Artwork.jsx";
+import Directory from "../components/Directory.jsx";
 import Invitation from "../components/Invitation.jsx";
 import RoomView from "../components/RoomView.jsx";
 import { dimensionLabel, formatPrice, works } from "../config/catalogue.js";
@@ -162,14 +163,15 @@ export function NoireLanding() {
           <header className="noir-bar">
             <nav aria-label="Primary">
               <a href="#story">The House</a>
-              <a href="#exhibitions">Inaugural Index</a>
+              <a href="#acquire">Acquire</a>
+              <a href="#directory">Directory</a>
               <Link to={to("/representation")}>Representation</Link>
-              <Link to={to("/contact")}>Enquire</Link>
+              <Link to={to("/imprint")}>Imprint</Link>
             </nav>
           </header>
           <HeroCentre />
           <div className="noir-filter">
-            <a href="#collection">View the collection →</a>
+            <a href="#acquire">Acquire →</a>
             <HeroToggle />
           </div>
         </div>
@@ -195,8 +197,7 @@ export function NoireLanding() {
                 who will hold it with the same care.
               </p>
               <footer>
-                <span>Lindokuhle Mkhize</span>
-                <span>Founder — Johannesburg</span>
+                <span>MURA · Johannesburg</span>
               </footer>
             </blockquote>
             <ol className="programme">
@@ -209,13 +210,12 @@ export function NoireLanding() {
           </div>
         </div>
       </section>
-      <section className="movement movement-plate" id="collection">
+      <section className="movement movement-plate" id="acquire">
         <p className="movement-index">II.</p>
         <div className="specimen-head">
-          <h2>Inaugural Exhibition Preview — How a Work Lives on MURA</h2>
+          <h2>Acquire</h2>
           <p>
-            Specimen Plate 01 shows how the house frames, certifies, prices, and stages a represented South
-            African work for European collectors. The plates that follow are in curation.
+            Intombi I is the inaugural represented work available to acquire through MURA.
           </p>
         </div>
         <div className="plate-spread">
@@ -224,7 +224,6 @@ export function NoireLanding() {
             <figcaption>Specimen Plate 01. {intombi.title}. {intombi.year}.</figcaption>
           </figure>
           <div className="plate-ledger">
-            <p className="movement-index">Specimen Plate 01</p>
             <h2>{intombi.title}</h2>
             <dl>
               <div>
@@ -257,7 +256,7 @@ export function NoireLanding() {
               <a href={acquireUrl(intombi.handle, frame.variantId)} rel="noreferrer">
                 Acquire
               </a>
-              <Link to={to(`/works/${intombi.id}`)}>View the specimen plate</Link>
+              <Link to={to(`/collection/${intombi.id}`)}>View work</Link>
               <RoomToggle frame={frame} />
               <a href="mailto:enquiries@mura.gallery?subject=Private%20Viewing%20Request%20—%20Intombi%20I">
                 Request a private viewing
@@ -265,62 +264,10 @@ export function NoireLanding() {
             </div>
           </div>
         </div>
-        <ol className="index-rows roster-slots">
-          <li>
-            <span>Plate 02</span>
-            <strong>Johannesburg</strong>
-            <span></span>
-            <span>In curation</span>
-          </li>
-          <li>
-            <span>Plate 03</span>
-            <strong>Cape Town</strong>
-            <span></span>
-            <span>In curation</span>
-          </li>
-          <li>
-            <span>Plate 04</span>
-            <strong>eThekwini</strong>
-            <span></span>
-            <span>In curation</span>
-          </li>
-        </ol>
       </section>
-      <section className="movement movement-index" id="exhibitions">
+      <section className="movement movement-directory" id="directory">
         <p className="movement-index">III.</p>
-        <h2>The Inaugural Index</h2>
-        <p className="index-lead">
-          MURA is building its inaugural roster. Specimen Plate 01 is on view. The remaining plates are in
-          curation and are not yet named.
-        </p>
-        <ol className="index-rows">
-          <li>
-            <span>Plate 01</span>
-            <strong>
-              <Link to={to(`/works/${intombi.id}`)}>Intombi I</Link>
-            </strong>
-            <span>Oil on canvas · 70 × 100 cm</span>
-            <span>Specimen plate</span>
-          </li>
-          <li>
-            <span>Plate 02</span>
-            <strong>Johannesburg</strong>
-            <span></span>
-            <span>In curation</span>
-          </li>
-          <li>
-            <span>Plate 03</span>
-            <strong>Cape Town</strong>
-            <span></span>
-            <span>In curation</span>
-          </li>
-          <li>
-            <span>Plate 04</span>
-            <strong>eThekwini</strong>
-            <span></span>
-            <span>In curation</span>
-          </li>
-        </ol>
+        <Directory />
       </section>
       <section className="movement movement-acquire" id="dispatch">
         <p className="movement-index">IV.</p>

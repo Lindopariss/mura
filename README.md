@@ -1,6 +1,6 @@
 # MURA
 
-Gallery site for MURA, the house of Lindokuhle Mkhize. The site presents framed, made-to-order prints. Intombi I is the work currently offered.
+Gallery site for MURA. The site presents the house, the works available to acquire, and a directory of South African artists.
 
 This preview is not the public site at mura.gallery.
 

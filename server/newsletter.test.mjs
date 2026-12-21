@@ -38,7 +38,7 @@ test("invitation list records an address when the Storefront token is absent", a
       seen.push(address);
       return { already: false };
     },
-    headers: { host: "127.0.0.1:5173" },
+    headers: { host: "127.0.0.1:5173", origin: "http://127.0.0.1:5173" },
   });
   assert.equal(result.status, 200);
   assert.equal(result.body.ok, true);
@@ -50,7 +50,7 @@ test("invitation list records an address when the Storefront token is absent", a
     email: "collector@example.com",
     env: {},
     save: async () => ({ already: true }),
-    headers: { host: "127.0.0.1:5173" },
+    headers: { host: "127.0.0.1:5173", origin: "http://127.0.0.1:5173" },
   });
   assert.equal(again.status, 200);
   assert.equal(again.body.already, true);
@@ -66,7 +66,7 @@ test("a stored invitation is still kept when a later Shopify call fails", async 
       throw new Error("shopify unavailable");
     },
     save: async () => ({ already: false }),
-    headers: { host: "127.0.0.1:5173" },
+    headers: { host: "127.0.0.1:5173", origin: "http://127.0.0.1:5173" },
   });
   assert.equal(called, true);
   assert.equal(result.status, 200);
@@ -98,6 +98,16 @@ test("invitation requests from one address are limited within the window", () =>
   }
   assert.equal(invitationAllowed("203.0.113.8", now + 10, store), false);
   assert.equal(invitationAllowed("203.0.113.9", now + 10, store), true);
+});
+
+test("an invitation without an origin or referer is refused", async () => {
+  const result = await recordInvitation({
+    email: "collector@example.com",
+    env: {},
+    save: async () => ({ already: false }),
+    headers: { host: "127.0.0.1:5173" },
+  });
+  assert.equal(result.status, 403);
 });
 
 test("a cross-site invitation is refused before any token is used", async () => {

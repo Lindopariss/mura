@@ -17,7 +17,7 @@
   --aluminium: #c5ced4;
   --wood: #2c3338;
   --serif: "Cormorant Garamond", Palatino, "Palatino Linotype", "Times New Roman", serif;
-  --sans: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+  --sans: "Inter", "Helvetica Neue", sans-serif;
   --measure: 72rem;
 }
 
@@ -820,19 +820,11 @@ address {
   border-radius: 0;
 }
 
-html[data-template="1"] {
-  --serif: "Instrument Serif", "Cormorant Garamond", Palatino, serif;
-  --sans: "Inter Tight", "Avenir Next", sans-serif;
-}
-
-html[data-template="2"] {
-  --serif: "Cormorant Garamond", Palatino, serif;
-  --sans: "Inter Tight", "Avenir Next", sans-serif;
-}
-
+html[data-template="1"],
+html[data-template="2"],
 html[data-template="3"] {
-  --serif: "Instrument Serif", Palatino, serif;
-  --sans: "Plus Jakarta Sans", "Avenir Next", sans-serif;
+  --serif: "Cormorant Garamond", Palatino, serif;
+  --sans: "Inter", "Helvetica Neue", sans-serif;
 }
 
 html[data-template="1"] body,
@@ -1750,7 +1742,7 @@ html[data-template="3"] .actions .button-quiet {
 
 .atl-word {
   margin: 0;
-  font-family: "Inter Tight", "Arial Narrow", sans-serif;
+  font-family: var(--sans);
   font-weight: 600;
   font-size: clamp(6.5rem, 18vw, 13rem);
   letter-spacing: -0.04em;
@@ -2151,6 +2143,89 @@ html[data-template="2"] .site-footer {
 html[data-template="2"] .site-footer a,
 html[data-template="2"] .site-footer .wordmark {
   color: #0a0c0f;
+}
+
+h1,
+h2,
+.monograph-head h1,
+.specimen-head h2,
+.plate-ledger h1,
+.plate-ledger h2,
+.directory h2,
+.directory h3 {
+  line-height: 1.18;
+}
+
+h1,
+h2,
+.monograph-head h1,
+.specimen-head h2 {
+  margin-bottom: 1.6rem;
+}
+
+.directory h3 {
+  margin: 0.2rem 0 0.45rem;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 400;
+}
+
+.directory-note,
+.directory-medium,
+.directory-plates p {
+  line-height: 1.55;
+}
+
+.directory-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.8rem;
+}
+
+.directory-filters button {
+  background: transparent;
+  color: #0a0c0f;
+  border: 1px solid #d4d8dd;
+  padding: 0.45rem 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
+.directory-filters button.is-current {
+  background: #0a0c0f;
+  color: #f2f3f5;
+  border-color: #0a0c0f;
+}
+
+.directory-plates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.directory-plates li {
+  padding: 1.4rem 0 1.5rem;
+  border-top: 1px solid #d4d8dd;
+}
+
+.directory-city,
+.directory-medium {
+  margin: 0;
+  color: #4e657d;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.directory-plates h3 + .directory-medium {
+  margin-bottom: 0.7rem;
+}
+
+.directory-links a {
+  color: #0a0c0f;
+  text-underline-offset: 0.16em;
 }
 
 .tax-note {

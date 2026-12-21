@@ -21,9 +21,10 @@ export default function Layout() {
           </Link>
           <nav aria-label="Primary">
             <Link to="/#story">The House</Link>
-            <Link to="/#exhibitions">Inaugural Index</Link>
+            <Link to="/#acquire">Acquire</Link>
+            <Link to="/directory">Directory</Link>
             <Link to="/representation">Representation</Link>
-            <Link to="/imprint">Imprint & Privacy</Link>
+            <Link to="/imprint">Imprint</Link>
           </nav>
         </header>
       ) : null}
@@ -43,9 +44,10 @@ export default function Layout() {
         <div className="footer-contact">
           <a href={`mailto:${house.email}`}>{house.email}</a>
           <Link to="/#story">The House</Link>
-          <Link to="/#exhibitions">Inaugural Index</Link>
+          <Link to="/#acquire">Acquire</Link>
+          <Link to="/directory">Directory</Link>
           <Link to="/representation">Representation</Link>
-          <Link to="/imprint">Imprint & Privacy</Link>
+          <Link to="/imprint">Imprint</Link>
         </div>
         <p className="film-credit">
           Gallery footage: Venkatappa Art Gallery, Bengaluru (2026) 02 and 03 by Gpkp, Wikimedia Commons, CC BY-SA 4.0.

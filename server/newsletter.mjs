@@ -27,8 +27,6 @@ const PUBLIC_HOSTS = new Set([
   "mura.apps.grok.bot",
   "mura.gallery",
   "www.mura.gallery",
-  "muragallery.com",
-  "www.muragallery.com",
 ]);
 
 function firstHost(value) {
@@ -40,21 +38,29 @@ function hostName(value) {
   return firstHost(value).replace(/:\d+$/, "");
 }
 
+function sourceHost(headers) {
+  const raw = headers.origin || headers.referer;
+  if (typeof raw !== "string" || !raw.trim()) return "";
+  try {
+    return new URL(raw).host.toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+function hostAllowed(host) {
+  const name = hostName(host);
+  if (PUBLIC_HOSTS.has(name)) return true;
+  const local = process.env.NODE_ENV !== "production";
+  return local && (name === "localhost" || name === "127.0.0.1");
+}
+
 function originAllowed(headers) {
   const site = headers["sec-fetch-site"];
   if (site && site !== "same-origin" && site !== "none") return false;
-  const origin = headers.origin;
-  if (!origin) return true;
-  try {
-    const originHost = new URL(origin).host.toLowerCase();
-    const requestHosts = [firstHost(headers.host), firstHost(headers["x-forwarded-host"])].filter(Boolean);
-    if (requestHosts.includes(originHost)) return true;
-    const originName = hostName(originHost);
-    if (!PUBLIC_HOSTS.has(originName)) return false;
-    return requestHosts.some((host) => host === originHost || PUBLIC_HOSTS.has(hostName(host)));
-  } catch {
-    return false;
-  }
+  const host = sourceHost(headers);
+  if (!host) return false;
+  return hostAllowed(host);
 }
 
 function normalizeEmail(email) {

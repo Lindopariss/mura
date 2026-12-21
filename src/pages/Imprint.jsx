@@ -18,10 +18,6 @@ export default function Imprint() {
           <dd>MURA</dd>
         </div>
         <div>
-          <dt>Principal</dt>
-          <dd>Lindokuhle Mkhize, Founder</dd>
-        </div>
-        <div>
           <dt>Address</dt>
           <dd>155 West Street, Sandton, Johannesburg, South Africa</dd>
         </div>
