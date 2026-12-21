@@ -249,6 +249,10 @@ export function NoireLanding() {
               </div>
             </dl>
             <FrameChoice frameId={frameId} setFrameId={setFrameId} name="noir-frame" />
+            <p className="tax-note">
+              Prices shown exclude local import VAT, taxes, and customs duties.{" "}
+              <a href="#dispatch">Read more</a>
+            </p>
             <div className="plate-actions">
               <a href={acquireUrl(intombi.handle, frame.variantId)} rel="noreferrer">
                 Acquire
@@ -318,7 +322,7 @@ export function NoireLanding() {
           </li>
         </ol>
       </section>
-      <section className="movement movement-acquire" id="invitation">
+      <section className="movement movement-acquire" id="dispatch">
         <p className="movement-index">IV.</p>
         <div className="acquire-spread">
           <h2>Private acquisitions and international dispatch</h2>
@@ -335,10 +339,13 @@ export function NoireLanding() {
               <dd>Full transit insurance, with a condition inspection on arrival.</dd>
             </div>
             <div>
-              <dt>European import VAT</dt>
+              <dt>Import VAT and duties</dt>
               <dd>
-                Original oil paintings qualify for reduced import VAT rates in European markets such as Germany.
-                A commercial invoice and provenance documentation accompany every shipment.
+                Collector prices exclude destination import VAT, local taxes, and customs duties, which are
+                payable by the collector on arrival in the European Union, the United Kingdom, or Switzerland.
+                MURA prepares the commercial invoice, the artwork tariff classification, and signed provenance
+                documentation to support customs clearance. Original works of art commonly qualify for reduced
+                import VAT rates in European jurisdictions.
               </dd>
             </div>
             <div>

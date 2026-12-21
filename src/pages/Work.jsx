@@ -107,6 +107,10 @@ export default function Work() {
               </label>
             ))}
           </fieldset>
+          <p className="tax-note">
+            Prices shown exclude local import VAT, taxes, and customs duties.{" "}
+            <a href="/#dispatch">Read more</a>
+          </p>
           <div className="plate-actions">
             <a href={acquireUrl(work.handle, frame.variantId)} rel="noreferrer">
               Acquire
