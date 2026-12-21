@@ -2483,6 +2483,40 @@ h2,
   }
 }
 
+h1,
+h2,
+h3,
+p,
+a,
+button,
+label,
+li,
+dt,
+dd,
+blockquote,
+figcaption,
+input,
+.house-sign,
+.directory h3,
+.quiet-meta h2,
+.object-plate h2 {
+  font-family: "Inter", "Helvetica Neue", sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+}
+
+.wordmark,
+.site-header .wordmark,
+.site-footer .wordmark,
+.noir-word,
+.noir-centre.is-still .noir-word {
+  font-family: "Cormorant Garamond", Palatino, serif;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

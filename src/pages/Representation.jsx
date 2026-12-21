@@ -17,7 +17,7 @@ export default function Representation() {
       </header>
       <dl className="customs-ledger">
         <div>
-          <dt>What mura represents</dt>
+          <dt>What the house represents</dt>
           <dd>Original works and numbered limited archival editions.</dd>
         </div>
         <div>
