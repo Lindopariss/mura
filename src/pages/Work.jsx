@@ -52,7 +52,7 @@ export default function Work() {
       <p className="movement-index">
         <Link to={to("/collection")}>Collection</Link>
         <span aria-hidden="true"> · </span>
-        Plate 01
+        Specimen Plate 01
       </p>
       <div className="plate-spread">
         <figure className="plate-hang">

@@ -162,8 +162,8 @@ export function NoireLanding() {
           <header className="noir-bar">
             <nav aria-label="Primary">
               <a href="#story">The House</a>
-              <a href="#collection">Collection</a>
-              <a href="#exhibitions">Exhibitions</a>
+              <a href="#exhibitions">Inaugural Index</a>
+              <Link to={to("/representation")}>Representation</Link>
               <Link to={to("/contact")}>Enquire</Link>
             </nav>
           </header>
@@ -211,13 +211,21 @@ export function NoireLanding() {
         </div>
       </section>
       <section className="movement movement-plate" id="collection">
-        <p className="movement-index">II. Plate 01</p>
+        <p className="movement-index">II.</p>
+        <div className="specimen-head">
+          <h2>Inaugural Exhibition Preview — How a Work Lives on MURA</h2>
+          <p>
+            Specimen Plate 01 shows how the house frames, certifies, prices, and stages a represented South
+            African work for European collectors. The plates that follow are in curation.
+          </p>
+        </div>
         <div className="plate-spread">
           <figure className="plate-hang">
             <Artwork work={intombi} />
-            <figcaption>Plate 01. {intombi.title}. {intombi.year}.</figcaption>
+            <figcaption>Specimen Plate 01. {intombi.title}. {intombi.year}.</figcaption>
           </figure>
           <div className="plate-ledger">
+            <p className="movement-index">Specimen Plate 01</p>
             <h2>{intombi.title}</h2>
             <dl>
               <div>
@@ -246,7 +254,7 @@ export function NoireLanding() {
               <a href={acquireUrl(intombi.handle, frame.variantId)} rel="noreferrer">
                 Acquire
               </a>
-              <Link to={to(`/works/${intombi.id}`)}>View the work</Link>
+              <Link to={to(`/works/${intombi.id}`)}>View the specimen plate</Link>
               <RoomToggle frame={frame} />
               <a href="mailto:enquiries@mura.gallery?subject=Private%20Viewing%20Request%20—%20Intombi%20I">
                 Request a private viewing
@@ -254,34 +262,60 @@ export function NoireLanding() {
             </div>
           </div>
         </div>
+        <ol className="index-rows roster-slots">
+          <li>
+            <span>Plate 02</span>
+            <strong>Johannesburg</strong>
+            <span></span>
+            <span>In curation</span>
+          </li>
+          <li>
+            <span>Plate 03</span>
+            <strong>Cape Town</strong>
+            <span></span>
+            <span>In curation</span>
+          </li>
+          <li>
+            <span>Plate 04</span>
+            <strong>eThekwini</strong>
+            <span></span>
+            <span>In curation</span>
+          </li>
+        </ol>
       </section>
       <section className="movement movement-index" id="exhibitions">
         <p className="movement-index">III.</p>
         <h2>The Inaugural Index</h2>
+        <p className="index-lead">
+          MURA is building its inaugural roster. Specimen Plate 01 is on view. The remaining plates are in
+          curation and are not yet named.
+        </p>
         <ol className="index-rows">
           <li>
             <span>Plate 01</span>
-            <strong>Intombi I</strong>
+            <strong>
+              <Link to={to(`/works/${intombi.id}`)}>Intombi I</Link>
+            </strong>
             <span>Oil on canvas · 70 × 100 cm</span>
-            <span>Available by private enquiry</span>
+            <span>Specimen plate</span>
           </li>
           <li>
             <span>Plate 02</span>
-            <strong>Forthcoming — Johannesburg</strong>
+            <strong>Johannesburg</strong>
             <span></span>
-            <span>Private viewing</span>
+            <span>In curation</span>
           </li>
           <li>
             <span>Plate 03</span>
-            <strong>Forthcoming — eThekwini</strong>
+            <strong>Cape Town</strong>
             <span></span>
-            <span>Private viewing</span>
+            <span>In curation</span>
           </li>
           <li>
-            <span>Monograph 01</span>
-            <strong>Forthcoming</strong>
+            <span>Plate 04</span>
+            <strong>eThekwini</strong>
             <span></span>
-            <span>Private viewing</span>
+            <span>In curation</span>
           </li>
         </ol>
       </section>

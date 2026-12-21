@@ -21,9 +21,9 @@ export default function Layout() {
           </Link>
           <nav aria-label="Primary">
             <Link to="/#story">The House</Link>
-            <Link to="/collection">Collection</Link>
-            <Link to="/contact">Enquire</Link>
-            <a href="/#invitation">Request an invitation</a>
+            <Link to="/#exhibitions">Inaugural Index</Link>
+            <Link to="/representation">Representation</Link>
+            <Link to="/imprint">Imprint & Privacy</Link>
           </nav>
         </header>
       ) : null}
@@ -42,6 +42,9 @@ export default function Layout() {
         </address>
         <div className="footer-contact">
           <a href={`mailto:${house.email}`}>{house.email}</a>
+          <Link to="/#story">The House</Link>
+          <Link to="/#exhibitions">Inaugural Index</Link>
+          <Link to="/representation">Representation</Link>
           <Link to="/imprint">Imprint & Privacy</Link>
         </div>
         <p className="film-credit">

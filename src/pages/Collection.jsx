@@ -19,8 +19,7 @@ export default function Collection() {
         <p className="movement-index">Collection</p>
         <h1>The inaugural index</h1>
         <p>
-          One work is offered. The plates that follow are held for private viewing. No further titles are
-          announced here.
+          Specimen Plate 01 shows how a represented work is held. The plates that follow are in curation.
         </p>
       </header>
       <article className="plate-spread">
@@ -64,25 +63,25 @@ export default function Collection() {
             <Link to={to(`/works/${intombi.id}`)}>Intombi I</Link>
           </strong>
           <span>Oil on canvas · 70 × 100 cm</span>
-          <span>Available by private enquiry</span>
+          <span>Specimen plate</span>
         </li>
         <li>
           <span>Plate 02</span>
-          <strong>Forthcoming — Johannesburg</strong>
+          <strong>Johannesburg</strong>
           <span></span>
-          <span>Private viewing</span>
+          <span>In curation</span>
         </li>
         <li>
           <span>Plate 03</span>
-          <strong>Forthcoming — eThekwini</strong>
+          <strong>Cape Town</strong>
           <span></span>
-          <span>Private viewing</span>
+          <span>In curation</span>
         </li>
         <li>
-          <span>Monograph 01</span>
-          <strong>Forthcoming</strong>
+          <span>Plate 04</span>
+          <strong>eThekwini</strong>
           <span></span>
-          <span>Private viewing</span>
+          <span>In curation</span>
         </li>
       </ol>
     </section>
