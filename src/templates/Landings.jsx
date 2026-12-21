@@ -185,9 +185,8 @@ export function NoireLanding() {
               exhibitions, held for collectors who expect a record as careful as the painting.
             </p>
             <p>
-              Artists retain ownership of their work and earn a sustainable income from it. The first audience
-              is in London, Paris, Zurich, Berlin, and Milan. South Africa remains the source, and the second
-              address of the house.
+              Artists retain ownership of their work. Rooted in Johannesburg, the house places works with
+              private collectors across Europe and South Africa.
             </p>
             <blockquote className="founder-note">
               <p>
