@@ -150,9 +150,6 @@ export function CatalogueLanding() {
 
 export function NoireLanding() {
   const { to } = useTemplate();
-  const [frameId, setFrameId] = useState(aluminium.id);
-  const frame = intombi.frames.find((item) => item.id === frameId);
-
   return (
     <FilmScope>
     <div className="noir">
@@ -181,85 +178,35 @@ export function NoireLanding() {
         <div className="house-spread">
           <h2>The House</h2>
           <div className="house-prose">
-            <p>
-              MURA is a contemporary art house for South African street art, muralism, and emerging practice.
-              Walls fade. The house keeps the work: original pieces, numbered editions, publications, and
-              exhibitions, held for collectors who expect a record as careful as the painting.
-            </p>
-            <p>
-              Artists retain ownership of their work. Rooted in Johannesburg, the house places works with
-              private collectors across Europe and South Africa.
-            </p>
-            <blockquote className="founder-note">
-              <p>
-                The house began in Johannesburg, from the conviction that a work which leaves a wall should
-                not leave the artist unnamed. MURA keeps that record, and places the work with collectors
-                who will hold it with the same care.
-              </p>
-              <footer>
-                <span>MURA · Johannesburg</span>
-              </footer>
-            </blockquote>
-            <ol className="programme">
-              <li><span>I</span> Original works</li>
-              <li><span>II</span> Numbered limited editions</li>
-              <li><span>III</span> Publications and monographs</li>
-              <li><span>IV</span> Exhibitions and private viewings</li>
-              <li><span>V</span> Curated design objects</li>
-            </ol>
+            <p>MURA keeps South African street art, muralism, and emerging work for private collectors.</p>
+            <p>Artists retain ownership. The house is rooted in Johannesburg.</p>
+            <p className="house-sign">MURA · Johannesburg</p>
           </div>
         </div>
       </section>
       <section className="movement movement-plate" id="acquire">
         <p className="movement-index">II.</p>
-        <div className="specimen-head">
-          <h2>Acquire</h2>
-          <p>
-            Intombi I is the inaugural represented work available to acquire through MURA.
-          </p>
-        </div>
-        <div className="plate-spread">
+        <div className="quiet-plate">
           <figure className="plate-hang">
             <Artwork work={intombi} />
-            <figcaption>Specimen Plate 01. {intombi.title}. {intombi.year}.</figcaption>
           </figure>
-          <div className="plate-ledger">
-            <h2>{intombi.title}</h2>
-            <dl>
-              <div>
-                <dt>Medium</dt>
-                <dd>{intombi.medium}</dd>
-              </div>
-              <div>
-                <dt>Dimensions</dt>
-                <dd>{dimensionLabel(intombi)}</dd>
-              </div>
-              <div>
-                <dt>Framed Aluminium</dt>
-                <dd>{formatPrice(aluminium)}</dd>
-              </div>
-              <div>
-                <dt>Framed Wood</dt>
-                <dd>{formatPrice(wood)}</dd>
-              </div>
-              <div>
-                <dt>Documentation</dt>
-                <dd>Printed archival certificate card</dd>
-              </div>
-            </dl>
-            <FrameChoice frameId={frameId} setFrameId={setFrameId} name="noir-frame" />
-            <p className="tax-note">
-              Prices shown exclude local import VAT, taxes, and customs duties.{" "}
-              <a href="#dispatch">Read more</a>
+          <div className="quiet-meta">
+            <h2>Intombi I</h2>
+            <p>Oil on canvas, 2026</p>
+            <p>70 × 100 cm</p>
+            <p>€1,450 / R27,403 (Aluminium) · €1,250 / R23,623 (Wood)</p>
+            <p>
+              <Link to={to(`/collection/${intombi.id}`)}>View more details</Link>
             </p>
-            <div className="plate-actions">
-              <a href={acquireUrl(intombi.handle, frame.variantId)} rel="noreferrer">
+            <p className="tax-note">
+              <a href="#dispatch">Prices exclude local import VAT & duties</a>
+            </p>
+            <div className="quiet-actions">
+              <a className="quiet-acquire" href={acquireUrl(intombi.handle, aluminium.variantId)} rel="noreferrer">
                 Acquire
               </a>
-              <Link to={to(`/collection/${intombi.id}`)}>View work</Link>
-              <RoomToggle frame={frame} />
-              <a href="mailto:enquiries@mura.gallery?subject=Private%20Viewing%20Request%20—%20Intombi%20I">
-                Request a private viewing
+              <a className="quiet-enquire" href={`mailto:${house.email}?subject=${encodeURIComponent("Intombi I")}`}>
+                Enquire
               </a>
             </div>
           </div>
@@ -272,42 +219,30 @@ export function NoireLanding() {
       <section className="movement movement-acquire" id="dispatch">
         <p className="movement-index">IV.</p>
         <div className="acquire-spread">
-          <h2>Private acquisitions and international dispatch</h2>
+          <h2>Dispatch</h2>
           <dl className="customs-ledger">
             <div>
-              <dt>Crating and transit</dt>
-              <dd>
-                Museum-grade crating is prepared in Johannesburg. Insured fine-art courier serves the European
-                Union, the United Kingdom, and Switzerland, and domestic dispatch within South Africa.
-              </dd>
+              <dt>Crating</dt>
+              <dd>Museum-grade crating in Johannesburg; insured courier to the EU, UK, Switzerland, and South Africa.</dd>
             </div>
             <div>
-              <dt>Insurance and inspection</dt>
-              <dd>Full transit insurance, with a condition inspection on arrival.</dd>
+              <dt>Insurance</dt>
+              <dd>Full transit insurance, with inspection on arrival.</dd>
             </div>
             <div>
               <dt>Import VAT and duties</dt>
-              <dd>
-                Collector prices exclude destination import VAT, local taxes, and customs duties, which are
-                payable by the collector on arrival in the European Union, the United Kingdom, or Switzerland.
-                MURA prepares the commercial invoice, the artwork tariff classification, and signed provenance
-                documentation to support customs clearance. Original works of art commonly qualify for reduced
-                import VAT rates in European jurisdictions.
-              </dd>
+              <dd>Prices exclude destination VAT, taxes, and duties. MURA supplies the invoice, tariff class, and provenance papers.</dd>
             </div>
             <div>
               <dt>Documentation</dt>
-              <dd>Every work is accompanied by a printed archival certificate card.</dd>
+              <dd>Printed archival certificate card.</dd>
             </div>
             <div>
               <dt>Private viewing</dt>
               <dd>
-                A 15-minute live daylight viewing of Intombi I — brushwork, frame corner, and scale against a
-                wall — is arranged by writing to{" "}
                 <a href="mailto:enquiries@mura.gallery?subject=Private%20Viewing%20Request%20—%20Intombi%20I">
-                  Request a private viewing
+                  15-minute daylight viewing of Intombi I
                 </a>
-                , or at {house.address.join(", ")}.
               </dd>
             </div>
           </dl>

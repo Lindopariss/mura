@@ -30,20 +30,12 @@ export default function Imprint() {
       </dl>
       <div className="imprint-copy">
         <h2>Privacy</h2>
+        <p>Invitation addresses are kept only to write about viewings and the release. Data is not sold.</p>
         <p>
-          Addresses left on the private invitation list are kept so MURA can write about private viewings and
-          the release of the collection. When the Shopify collector registry is active, the same address may
-          also be recorded there for that correspondence. MURA does not sell collector data.
+          Access or erasure: <a href={`mailto:${house.email}`}>{house.email}</a>.
         </p>
-        <p>
-          A collector may ask to see, correct, or erase an address by writing to{" "}
-          <a href={`mailto:${house.email}`}>{house.email}</a>.
-        </p>
-        <h2>Provenance and documentation</h2>
-        <p>
-          Each acquired work is accompanied by a printed archival certificate card. The certificate is a
-          physical document of the work.
-        </p>
+        <h2>Documentation</h2>
+        <p>Each acquired work includes a printed archival certificate card.</p>
       </div>
     </section>
   );

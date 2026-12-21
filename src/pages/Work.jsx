@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import Artwork from "../components/Artwork.jsx";
 import RoomView from "../components/RoomView.jsx";
 import { dimensionLabel, formatPrice, getWork } from "../config/catalogue.js";
-import { DISPATCH, house } from "../config/house.js";
+import { house } from "../config/house.js";
 import { acquireUrl } from "../config/store.js";
 import { useTemplate } from "../useTemplate.js";
 
@@ -63,34 +63,9 @@ export default function Work() {
         </figure>
         <div className="plate-ledger">
           <h1>{work.title}</h1>
-          <p>{work.statement}</p>
-          <dl>
-            <div>
-              <dt>Medium</dt>
-              <dd>{work.medium}</dd>
-            </div>
-            <div>
-              <dt>Dimensions</dt>
-              <dd>{dimensionLabel(work)}</dd>
-            </div>
-            <div>
-              <dt>Framed Aluminium</dt>
-              <dd>{formatPrice(work.frames[0])}</dd>
-            </div>
-            <div>
-              <dt>Framed Wood</dt>
-              <dd>{formatPrice(work.frames[1])}</dd>
-            </div>
-            <div>
-              <dt>Documentation</dt>
-              <dd>Printed archival certificate card</dd>
-            </div>
-          </dl>
-          <p>{DISPATCH}</p>
-          <p>
-            High-resolution daylight detail plates, and the printed certificate documentation, are available
-            on request during a private viewing.
-          </p>
+          <p className="quiet-line">Oil on canvas, 2026</p>
+          <p className="quiet-line">{dimensionLabel(work)}</p>
+          <p className="quiet-line">Printed archival certificate card</p>
           <fieldset className="frames">
             <legend>Frame</legend>
             {work.frames.map((option) => (
@@ -108,20 +83,18 @@ export default function Work() {
             ))}
           </fieldset>
           <p className="tax-note">
-            Prices shown exclude local import VAT, taxes, and customs duties.{" "}
-            <a href="/#dispatch">Read more</a>
+            <a href="/#dispatch">Prices exclude local import VAT & duties</a>
           </p>
-          <div className="plate-actions">
-            <a href={acquireUrl(work.handle, frame.variantId)} rel="noreferrer">
+          <div className="quiet-actions">
+            <a className="quiet-acquire" href={acquireUrl(work.handle, frame.variantId)} rel="noreferrer">
               Acquire
             </a>
-            <button type="button" onClick={() => setRoom(true)}>
+            <a className="quiet-enquire" href={enquire}>
+              Enquire
+            </a>
+            <button type="button" className="quiet-enquire" onClick={() => setRoom(true)}>
               View in the room
             </button>
-            <a href={enquire}>Enquire</a>
-            <a href="mailto:enquiries@mura.gallery?subject=Private%20Viewing%20Request%20—%20Intombi%20I">
-              Request a private viewing
-            </a>
           </div>
         </div>
       </div>
